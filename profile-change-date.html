@@ -72,6 +72,7 @@ fieldset.q{min-width:0}.q legend{float:inline-start;width:100%;font-weight:600;f
 .tag{font-size:.8rem;font-weight:600;color:var(--main);white-space:nowrap;margin-inline-start:6px}
 .nt,.who{display:block;font-size:.92rem;font-weight:600;margin-top:12px}
 .ask textarea,.who input{display:block;width:100%;margin-top:5px;padding:9px 10px;font:inherit;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;resize:vertical}
+.grp{font-size:1.2rem;color:var(--main);margin:36px 0 4px}.q .gap{margin:0}
 .calc h3{margin-top:0}.count{font-weight:600}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .acts button,.btn{font:inherit;padding:9px 16px;border:1px solid var(--main);border-radius:8px;background:var(--card);color:var(--main);cursor:pointer;text-decoration:none}
@@ -83,8 +84,8 @@ fieldset.q{min-width:0}.q legend{float:inline-start;width:100%;font-weight:600;f
 <main lang="en">
 <p class="kicker">For your confirmation</p>
 <h1>Changing an employee's leave profile from any date</h1>
-<p class="lead">Today HR picks a year when they change an employee's leave and break profile. We want HR to pick a day instead. This page shows what would happen, with examples, and ends with 7 questions for you.</p>
-<div class="box warm"><p><strong>Nothing is built yet.</strong> Your answers decide how it will work.</p></div>
+<p class="lead">Today HR picks a year when they change an employee's leave and break profile. We want HR to pick a day instead. This page shows what would happen, with examples, and ends with 22 questions for you.</p>
+<div class="box warm"><p><strong>Nothing is built yet.</strong> The examples show what we suggest. Your answers decide how it will work.</p></div>
 
 <h2>The idea</h2>
 <div class="two">
@@ -126,11 +127,7 @@ fieldset.q{min-width:0}.q legend{float:inline-start;width:100%;font-weight:600;f
 
 <h2>Good to know</h2>
 <ul>
-<li><strong>Unused days</strong> are carried over or paid when the leave year ends. For Mona that moves from 31 December 2026 to 31 March 2027.</li>
 <li><strong>Leave already approved</strong> stays approved. If Mona has leave in February 2027, it is taken from the 2026 balance.</li>
-<li><strong>A leave type that isn't in the new profile:</strong> requests from the change day onwards are deleted, but only after HR sees a warning and confirms. Earlier requests stay.</li>
-<li><strong>A later change that is already saved</strong> stays, and HR sees it before saving. HR can edit or delete a change until the day before it starts.</li>
-<li><strong>New and returning employees</strong> get their profile from their first day or their return day, as today.</li>
 <li><strong>The yearly report</strong> can cover different periods for different employees, because each has their own leave year.</li>
 <li><strong>The earlier plan for the anniversary changes.</strong> It let the current year finish, then added a connecting year of 6 to 18 months. The guide for account managers describes that plan, so it should wait for your answers.</li>
 </ul>
@@ -139,52 +136,134 @@ fieldset.q{min-width:0}.q legend{float:inline-start;width:100%;font-weight:600;f
 <p>Pick one answer for each question. Add a note if you want something different. Your answers stay on this device until you send them.</p>
 <form class="ask" onsubmit="return false">
 <label class="who">Your name<input type="text" data-name autocomplete="name"></label>
-<fieldset class="q"><legend>1. Which days can HR pick?</legend><p>If someone has had the wrong profile since January, HR can still correct this year's balance with "without ratio". Breaks, hours and attendance of past days stay as they were.</p>
-<label class="opt"><input type="radio" name="en1" value="a" data-q="1"><span><span class="txt">Only today or a later day</span> <span class="tag">our suggestion</span></span></label>
-<label class="opt"><input type="radio" name="en1" value="b" data-q="1"><span><span class="txt">Past days too</span></span></label>
-<label class="opt"><input type="radio" name="en1" value="c" data-q="1"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
+<h3 class="grp">When the change starts</h3>
+<fieldset class="q"><legend>1. What follows the new profile from the chosen day?</legend><p class="gap"></p>
+<label class="opt"><input type="radio" name="en1" value="a" data-q="1"><span><span class="txt">Everything, including leave balance</span> <span class="tag">our suggestion</span></span></label>
+<label class="opt"><input type="radio" name="en1" value="b" data-q="1"><span><span class="txt">Only breaks, working hours and permissions. Leave balance changes from the next leave year</span></span></label>
+<label class="opt"><input type="radio" name="en1" value="z" data-q="1"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
 <label class="nt">Note (optional)<textarea rows="2" data-note="1"></textarea></label></fieldset>
-<fieldset class="q"><legend>2. In Mona's example, when does the first anniversary leave year start?</legend><p>Mona joined on 1 April 2020, and HR makes the change on 1 March 2026.</p>
-<label class="opt"><input type="radio" name="en2" value="a" data-q="2"><span><span class="txt">1 April 2027. Leave year 2026 becomes longer, until 31 March 2027</span> <span class="tag">our suggestion</span></span></label>
-<label class="opt"><input type="radio" name="en2" value="b" data-q="2"><span><span class="txt">1 April 2026. Leave year 2026 becomes shorter, until 31 March 2026</span></span></label>
-<label class="opt"><input type="radio" name="en2" value="c" data-q="2"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
+<fieldset class="q"><legend>2. Should HR still be able to pick a whole year?</legend><p>Profiles that employees already have keep working as they do now.</p>
+<label class="opt"><input type="radio" name="en2" value="a" data-q="2"><span><span class="txt">No, HR always picks a day</span> <span class="tag">our suggestion</span></span></label>
+<label class="opt"><input type="radio" name="en2" value="b" data-q="2"><span><span class="txt">Yes, HR can pick a day or a whole year</span></span></label>
+<label class="opt"><input type="radio" name="en2" value="z" data-q="2"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
 <label class="nt">Note (optional)<textarea rows="2" data-note="2"></textarea></label></fieldset>
-<fieldset class="q"><legend>3. How long can a leave year be?</legend><p>People who joined late in the year can get a leave year of up to 24 months. Their unused days are not carried over or paid until it ends. With a limit of 18 months, someone who joined on 1 October would finish leave year 2026 on 30 September 2026 instead. If that day has passed, it finishes on 31 December 2026.</p>
-<label class="opt"><input type="radio" name="en3" value="a" data-q="3"><span><span class="txt">18 months at most</span> <span class="tag">our suggestion</span></span></label>
-<label class="opt"><input type="radio" name="en3" value="b" data-q="3"><span><span class="txt">Up to 24 months</span></span></label>
-<label class="opt"><input type="radio" name="en3" value="c" data-q="3"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
+<fieldset class="q"><legend>3. Which days can HR pick?</legend><p>If someone has had the wrong profile since January, HR can still correct this year's balance with "without ratio". With "only today or a later day", breaks, hours and attendance of past days stay as they were.</p>
+<label class="opt"><input type="radio" name="en3" value="a" data-q="3"><span><span class="txt">Only today or a later day</span> <span class="tag">our suggestion</span></span></label>
+<label class="opt"><input type="radio" name="en3" value="b" data-q="3"><span><span class="txt">Past days too</span></span></label>
+<label class="opt"><input type="radio" name="en3" value="z" data-q="3"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
 <label class="nt">Note (optional)<textarea rows="2" data-note="3"></textarea></label></fieldset>
-<fieldset class="q"><legend>4. When an employee goes back to the company's year, can their leave year become shorter?</legend><p>For example, Mona goes back on 1 June 2026, during a leave year that started on 1 April. It would end on 31 December 2026, after 9 months, and 21 days would become 15.82 with ratio. If 1 January has already passed, the current leave year ends as planned and the next one is the short one.</p>
-<label class="opt"><input type="radio" name="en4" value="a" data-q="4"><span><span class="txt">Yes, it can be shorter</span> <span class="tag">our suggestion</span></span></label>
-<label class="opt"><input type="radio" name="en4" value="b" data-q="4"><span><span class="txt">No, it should not be shorter</span></span></label>
-<label class="opt"><input type="radio" name="en4" value="c" data-q="4"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
+<fieldset class="q"><legend>4. How many times can an employee's profile change in one leave year?</legend><p>For example, one change on 15 May and another on 1 September.</p>
+<label class="opt"><input type="radio" name="en4" value="a" data-q="4"><span><span class="txt">As many times as needed</span> <span class="tag">our suggestion</span></span></label>
+<label class="opt"><input type="radio" name="en4" value="b" data-q="4"><span><span class="txt">Only once</span></span></label>
+<label class="opt"><input type="radio" name="en4" value="z" data-q="4"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
 <label class="nt">Note (optional)<textarea rows="2" data-note="4"></textarea></label></fieldset>
-<fieldset class="q"><legend>5. When HR changes many employees together, how do they choose with or without ratio?</legend><p>With one option for everyone, HR changes an exception separately.</p>
-<label class="opt"><input type="radio" name="en5" value="a" data-q="5"><span><span class="txt">One option for everyone, per leave type</span> <span class="tag">our suggestion</span></span></label>
-<label class="opt"><input type="radio" name="en5" value="b" data-q="5"><span><span class="txt">A separate option for each employee</span></span></label>
-<label class="opt"><input type="radio" name="en5" value="c" data-q="5"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
+<fieldset class="q"><legend>5. Where can HR pick the day?</legend><p>HR can change the profile of one employee, change many employees together, or edit the profile itself for everyone who has it.</p>
+<label class="opt"><input type="radio" name="en5" value="a" data-q="5"><span><span class="txt">In all three places, with the same rules</span> <span class="tag">our suggestion</span></span></label>
+<label class="opt"><input type="radio" name="en5" value="b" data-q="5"><span><span class="txt">Only when changing employees, not when editing the profile</span></span></label>
+<label class="opt"><input type="radio" name="en5" value="z" data-q="5"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
 <label class="nt">Note (optional)<textarea rows="2" data-note="5"></textarea></label></fieldset>
-<fieldset class="q"><legend>6. If a leave year changes length and nobody is there to choose, what do we use?</legend><p>For example, when HR corrects a wrong joining date.</p>
-<label class="opt"><input type="radio" name="en6" value="a" data-q="6"><span><span class="txt">With ratio</span> <span class="tag">our suggestion</span></span></label>
-<label class="opt"><input type="radio" name="en6" value="b" data-q="6"><span><span class="txt">Without ratio</span></span></label>
-<label class="opt"><input type="radio" name="en6" value="c" data-q="6"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
+<fieldset class="q"><legend>6. When does the profile of a new or returning employee start?</legend><p class="gap"></p>
+<label class="opt"><input type="radio" name="en6" value="a" data-q="6"><span><span class="txt">On their first day or their return day, as today</span> <span class="tag">our suggestion</span></span></label>
+<label class="opt"><input type="radio" name="en6" value="b" data-q="6"><span><span class="txt">On another day (write it in the note)</span></span></label>
+<label class="opt"><input type="radio" name="en6" value="z" data-q="6"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
 <label class="nt">Note (optional)<textarea rows="2" data-note="6"></textarea></label></fieldset>
-<fieldset class="q"><legend>7. Is everything else on this page what you want?</legend><p>If not, write in the note which part to change.</p>
-<label class="opt"><input type="radio" name="en7" value="a" data-q="7"><span><span class="txt">Yes, I agree with the rest</span></span></label>
-<label class="opt"><input type="radio" name="en7" value="b" data-q="7"><span><span class="txt">No, I want to change something</span></span></label>
-<label class="opt"><input type="radio" name="en7" value="c" data-q="7"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
+<h3 class="grp">Leave balance</h3>
+<fieldset class="q"><legend>7. When the change affects the balance, who decides between with and without ratio?</legend><p>In Omar's example: 26.7 days for the year with ratio, or 30 without. The same applies when a leave year becomes longer. In Mona's example: 26.18 days with ratio, or 21 without.</p>
+<label class="opt"><input type="radio" name="en7" value="a" data-q="7"><span><span class="txt">HR chooses each time</span> <span class="tag">our suggestion</span></span></label>
+<label class="opt"><input type="radio" name="en7" value="b" data-q="7"><span><span class="txt">Always with ratio</span></span></label>
+<label class="opt"><input type="radio" name="en7" value="c" data-q="7"><span><span class="txt">Always without ratio</span></span></label>
+<label class="opt"><input type="radio" name="en7" value="z" data-q="7"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
 <label class="nt">Note (optional)<textarea rows="2" data-note="7"></textarea></label></fieldset>
+<fieldset class="q"><legend>8. Should HR see the balances before saving?</legend><p>The remaining balance now, after the change with ratio, and after the change without ratio.</p>
+<label class="opt"><input type="radio" name="en8" value="a" data-q="8"><span><span class="txt">Yes, for each employee</span> <span class="tag">our suggestion</span></span></label>
+<label class="opt"><input type="radio" name="en8" value="b" data-q="8"><span><span class="txt">No, it isn't needed</span></span></label>
+<label class="opt"><input type="radio" name="en8" value="z" data-q="8"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
+<label class="nt">Note (optional)<textarea rows="2" data-note="8"></textarea></label></fieldset>
+<fieldset class="q"><legend>9. How do we count the ratio?</legend><p>In Mona's example, a leave year of 15 months gives 26.18 days when we count days, or 26.25 when we count months. We would remove the setting that lets companies choose between them.</p>
+<label class="opt"><input type="radio" name="en9" value="a" data-q="9"><span><span class="txt">By days, for everyone</span> <span class="tag">our suggestion</span></span></label>
+<label class="opt"><input type="radio" name="en9" value="b" data-q="9"><span><span class="txt">By months, for everyone</span></span></label>
+<label class="opt"><input type="radio" name="en9" value="c" data-q="9"><span><span class="txt">Keep the setting, so each company chooses</span></span></label>
+<label class="opt"><input type="radio" name="en9" value="z" data-q="9"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
+<label class="nt">Note (optional)<textarea rows="2" data-note="9"></textarea></label></fieldset>
+<fieldset class="q"><legend>10. What if the employee has already used more than the new balance?</legend><p>For example, the employee used 25 days and the new balance is 21.</p>
+<label class="opt"><input type="radio" name="en10" value="a" data-q="10"><span><span class="txt">Warn HR, and let them continue. The balance becomes -4</span> <span class="tag">our suggestion</span></span></label>
+<label class="opt"><input type="radio" name="en10" value="b" data-q="10"><span><span class="txt">Don't allow the change</span></span></label>
+<label class="opt"><input type="radio" name="en10" value="z" data-q="10"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
+<label class="nt">Note (optional)<textarea rows="2" data-note="10"></textarea></label></fieldset>
+<fieldset class="q"><legend>11. What happens to monthly leave and permissions in the month of the change?</legend><p>For example, permissions go from 8 to 10 hours a month on 15 May. May gets 9.1 hours with ratio, or 10 without.</p>
+<label class="opt"><input type="radio" name="en11" value="a" data-q="11"><span><span class="txt">The same choice as yearly leave: with or without ratio</span> <span class="tag">our suggestion</span></span></label>
+<label class="opt"><input type="radio" name="en11" value="b" data-q="11"><span><span class="txt">Always the full new amount for that month</span></span></label>
+<label class="opt"><input type="radio" name="en11" value="z" data-q="11"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
+<label class="nt">Note (optional)<textarea rows="2" data-note="11"></textarea></label></fieldset>
+<fieldset class="q"><legend>12. When HR changes many employees together, how do they choose with or without ratio?</legend><p>With one option for everyone, HR changes an exception separately.</p>
+<label class="opt"><input type="radio" name="en12" value="a" data-q="12"><span><span class="txt">One option for everyone, per leave type</span> <span class="tag">our suggestion</span></span></label>
+<label class="opt"><input type="radio" name="en12" value="b" data-q="12"><span><span class="txt">A separate option for each employee</span></span></label>
+<label class="opt"><input type="radio" name="en12" value="z" data-q="12"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
+<label class="nt">Note (optional)<textarea rows="2" data-note="12"></textarea></label></fieldset>
+<fieldset class="q"><legend>13. If a leave year changes length and nobody is there to choose, what do we use?</legend><p>For example, when HR corrects a wrong joining date.</p>
+<label class="opt"><input type="radio" name="en13" value="a" data-q="13"><span><span class="txt">With ratio</span> <span class="tag">our suggestion</span></span></label>
+<label class="opt"><input type="radio" name="en13" value="b" data-q="13"><span><span class="txt">Without ratio</span></span></label>
+<label class="opt"><input type="radio" name="en13" value="z" data-q="13"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
+<label class="nt">Note (optional)<textarea rows="2" data-note="13"></textarea></label></fieldset>
+<h3 class="grp">Moving to or from the joining anniversary</h3>
+<fieldset class="q"><legend>14. In Mona's example, when does the first anniversary leave year start?</legend><p>Mona joined on 1 April 2020, and HR makes the change on 1 March 2026.</p>
+<label class="opt"><input type="radio" name="en14" value="a" data-q="14"><span><span class="txt">1 April 2027. Leave year 2026 becomes longer, until 31 March 2027</span> <span class="tag">our suggestion</span></span></label>
+<label class="opt"><input type="radio" name="en14" value="b" data-q="14"><span><span class="txt">1 April 2026. Leave year 2026 becomes shorter, until 31 March 2026</span></span></label>
+<label class="opt"><input type="radio" name="en14" value="z" data-q="14"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
+<label class="nt">Note (optional)<textarea rows="2" data-note="14"></textarea></label></fieldset>
+<fieldset class="q"><legend>15. When do the new profile's other rules start for Mona?</legend><p>Breaks, working hours, permissions and leave types.</p>
+<label class="opt"><input type="radio" name="en15" value="a" data-q="15"><span><span class="txt">1 March 2026, the day HR picked</span> <span class="tag">our suggestion</span></span></label>
+<label class="opt"><input type="radio" name="en15" value="b" data-q="15"><span><span class="txt">On the first day of Mona's first anniversary leave year</span></span></label>
+<label class="opt"><input type="radio" name="en15" value="z" data-q="15"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
+<label class="nt">Note (optional)<textarea rows="2" data-note="15"></textarea></label></fieldset>
+<fieldset class="q"><legend>16. How long can a leave year be?</legend><p>People who joined late in the year can get a leave year of up to 24 months. With a limit of 18 months, someone who joined on 1 October would finish leave year 2026 on 30 September 2026 instead. If that day has passed, it finishes on 31 December 2026.</p>
+<label class="opt"><input type="radio" name="en16" value="a" data-q="16"><span><span class="txt">18 months at most</span> <span class="tag">our suggestion</span></span></label>
+<label class="opt"><input type="radio" name="en16" value="b" data-q="16"><span><span class="txt">Up to 24 months</span></span></label>
+<label class="opt"><input type="radio" name="en16" value="z" data-q="16"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
+<label class="nt">Note (optional)<textarea rows="2" data-note="16"></textarea></label></fieldset>
+<fieldset class="q"><legend>17. When a leave year becomes longer, when are unused days carried over or paid?</legend><p>For Mona, leave year 2026 would end on 31 March 2027.</p>
+<label class="opt"><input type="radio" name="en17" value="a" data-q="17"><span><span class="txt">At the end of the longer leave year, 31 March 2027</span> <span class="tag">our suggestion</span></span></label>
+<label class="opt"><input type="radio" name="en17" value="b" data-q="17"><span><span class="txt">On 31 December 2026, as usual</span></span></label>
+<label class="opt"><input type="radio" name="en17" value="z" data-q="17"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
+<label class="nt">Note (optional)<textarea rows="2" data-note="17"></textarea></label></fieldset>
+<fieldset class="q"><legend>18. When an employee goes back to the company's year, can their leave year become shorter?</legend><p>For example, Mona goes back on 1 June 2026, during a leave year that started on 1 April. It would end on 31 December 2026, after 9 months, and 21 days would become 15.82 with ratio. If 1 January has already passed, the current leave year ends as planned and the next one is the short one.</p>
+<label class="opt"><input type="radio" name="en18" value="a" data-q="18"><span><span class="txt">Yes, it can be shorter</span> <span class="tag">our suggestion</span></span></label>
+<label class="opt"><input type="radio" name="en18" value="b" data-q="18"><span><span class="txt">No, it should not be shorter</span></span></label>
+<label class="opt"><input type="radio" name="en18" value="z" data-q="18"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
+<label class="nt">Note (optional)<textarea rows="2" data-note="18"></textarea></label></fieldset>
+<h3 class="grp">Requests and saved changes</h3>
+<fieldset class="q"><legend>19. The new profile doesn't have a leave type the employee already requested. What happens to those requests?</legend><p>Only requests from the chosen day onwards. Earlier requests stay.</p>
+<label class="opt"><input type="radio" name="en19" value="a" data-q="19"><span><span class="txt">Delete them, after HR sees a warning and confirms</span> <span class="tag">our suggestion</span></span></label>
+<label class="opt"><input type="radio" name="en19" value="b" data-q="19"><span><span class="txt">Keep them</span></span></label>
+<label class="opt"><input type="radio" name="en19" value="c" data-q="19"><span><span class="txt">Don't allow the change until HR cancels them</span></span></label>
+<label class="opt"><input type="radio" name="en19" value="z" data-q="19"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
+<label class="nt">Note (optional)<textarea rows="2" data-note="19"></textarea></label></fieldset>
+<fieldset class="q"><legend>20. A later change is already saved. What happens to it when HR adds an earlier one?</legend><p>For example, a change is saved for 1 September, and HR now adds one from 15 May.</p>
+<label class="opt"><input type="radio" name="en20" value="a" data-q="20"><span><span class="txt">It stays, and HR sees it before saving</span> <span class="tag">our suggestion</span></span></label>
+<label class="opt"><input type="radio" name="en20" value="b" data-q="20"><span><span class="txt">The new change replaces it</span></span></label>
+<label class="opt"><input type="radio" name="en20" value="z" data-q="20"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
+<label class="nt">Note (optional)<textarea rows="2" data-note="20"></textarea></label></fieldset>
+<fieldset class="q"><legend>21. Until when can HR edit or delete a saved change?</legend><p>With the first answer, HR adds a new change once the saved one has started.</p>
+<label class="opt"><input type="radio" name="en21" value="a" data-q="21"><span><span class="txt">Until the day before it starts</span> <span class="tag">our suggestion</span></span></label>
+<label class="opt"><input type="radio" name="en21" value="b" data-q="21"><span><span class="txt">Also after it has started</span></span></label>
+<label class="opt"><input type="radio" name="en21" value="z" data-q="21"><span><span class="txt">I'm not sure, let's discuss it</span></span></label>
+<label class="nt">Note (optional)<textarea rows="2" data-note="21"></textarea></label></fieldset>
+<h3 class="grp">Anything else</h3>
+<fieldset class="q"><legend>22. Is there anything we missed or that should work differently?</legend><p class="gap"></p>
+<label class="opt"><input type="radio" name="en22" value="a" data-q="22"><span><span class="txt">No, this covers what I need</span></span></label>
+<label class="opt"><input type="radio" name="en22" value="b" data-q="22"><span><span class="txt">Yes, I wrote it in the note</span></span></label>
+<label class="nt">Note (optional)<textarea rows="2" data-note="22"></textarea></label></fieldset>
 <div class="calc"><h3>Send your answers</h3><p>Send this summary from your own email or chat, so we have your decision in writing.</p><p class="count" role="status"></p>
 <label>Summary of your answers<textarea class="sum" rows="12" readonly></textarea></label>
-<div class="acts"><button type="button" class="go" data-copy>Copy my answers</button><a class="btn" data-mail href="#">Open in my email</a><button type="button" data-clear>Clear answers</button></div></div>
+<div class="acts"><button type="button" class="go" data-copy>Copy my answers</button><a class="btn" data-mail href="#">Copy and open my email</a><button type="button" data-clear>Clear answers</button></div></div>
 </form>
 <footer>Written 29 December 2026. This is a proposal, not a description of how the system works today.</footer>
 </main>
 <main lang="ar" dir="rtl" hidden>
 <p class="kicker">للتأكيد من جانبك</p>
 <h1>تغيير ملف إجازات الموظف من أي تاريخ</h1>
-<p class="lead">اليوم تختار الموارد البشرية سنة عند تغيير ملف الإجازات والاستراحات للموظف. نريد أن تختار يومًا بدلًا من ذلك. توضح هذه الصفحة ما سيحدث بالأمثلة، وتنتهي بسبعة أسئلة لك.</p>
-<div class="box warm"><p><strong>لم يُنفَّذ أي شيء بعد.</strong> إجاباتك هي التي تحدد طريقة العمل.</p></div>
+<p class="lead">اليوم تختار الموارد البشرية سنة عند تغيير ملف الإجازات والاستراحات للموظف. نريد أن تختار يومًا بدلًا من ذلك. توضح هذه الصفحة ما سيحدث بالأمثلة، وتنتهي بأسئلة لك عددها 22.</p>
+<div class="box warm"><p><strong>لم يُنفَّذ أي شيء بعد.</strong> توضح الأمثلة ما نقترحه، وإجاباتك هي التي تحدد طريقة العمل.</p></div>
 
 <h2>الفكرة</h2>
 <div class="two">
@@ -226,11 +305,7 @@ fieldset.q{min-width:0}.q legend{float:inline-start;width:100%;font-weight:600;f
 
 <h2>من المهم أن تعرف</h2>
 <ul>
-<li><strong>الأيام غير المستخدمة</strong> تُرحَّل أو تُصرف قيمتها عند نهاية سنة الإجازات. في مثال منى ينتقل ذلك من 31 ديسمبر 2026 إلى 31 مارس 2027.</li>
 <li><strong>الإجازات الموافق عليها</strong> تبقى كما هي. إذا كانت لدى منى إجازة في فبراير 2027، تُخصم من رصيد 2026.</li>
-<li><strong>نوع إجازة غير موجود في الملف الجديد:</strong> تُحذف طلباته من يوم التغيير فصاعدًا، ولكن بعد أن يظهر تحذير للموارد البشرية وتؤكد. وتبقى الطلبات الأقدم.</li>
-<li><strong>التغيير اللاحق المحفوظ من قبل</strong> يبقى، وتراه الموارد البشرية قبل الحفظ. ويمكنها تعديل أي تغيير أو حذفه حتى اليوم السابق لبدايته.</li>
-<li><strong>الموظفون الجدد والعائدون</strong> يبدأ ملفهم من أول يوم عمل أو من يوم العودة، كما هو اليوم.</li>
 <li><strong>التقرير السنوي</strong> قد يغطي فترات مختلفة من موظف إلى آخر، لأن لكل موظف سنة إجازات خاصة به.</li>
 <li><strong>تتغير الخطة السابقة لذكرى الالتحاق.</strong> كانت السنة الحالية تنتهي في موعدها، ثم تأتي سنة رابطة من 6 إلى 18 شهرًا. ودليل مديري الحسابات يشرح تلك الخطة، لذلك يجب أن ينتظر إجاباتك.</li>
 </ul>
@@ -239,44 +314,126 @@ fieldset.q{min-width:0}.q legend{float:inline-start;width:100%;font-weight:600;f
 <p>اختر إجابة واحدة لكل سؤال، وأضف ملاحظة إذا أردت شيئًا مختلفًا. تبقى إجاباتك على هذا الجهاز حتى ترسلها.</p>
 <form class="ask" onsubmit="return false">
 <label class="who">اسمك<input type="text" data-name autocomplete="name"></label>
-<fieldset class="q"><legend>1. ما الأيام التي يمكن للموارد البشرية اختيارها؟</legend><p>إذا كان ملف الموظف خطأ منذ يناير، يمكن للموارد البشرية تصحيح رصيد هذه السنة بخيار «بدون نسبة». أما استراحات الأيام الماضية وساعاتها وحضورها فتبقى كما كانت.</p>
-<label class="opt"><input type="radio" name="ar1" value="a" data-q="1"><span><span class="txt">اليوم الحالي أو يوم لاحق فقط</span> <span class="tag">اقتراحنا</span></span></label>
-<label class="opt"><input type="radio" name="ar1" value="b" data-q="1"><span><span class="txt">الأيام الماضية أيضًا</span></span></label>
-<label class="opt"><input type="radio" name="ar1" value="c" data-q="1"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
+<h3 class="grp">متى يبدأ التغيير</h3>
+<fieldset class="q"><legend>1. ما الذي يتبع الملف الجديد من اليوم المختار؟</legend><p class="gap"></p>
+<label class="opt"><input type="radio" name="ar1" value="a" data-q="1"><span><span class="txt">كل شيء، بما في ذلك رصيد الإجازات</span> <span class="tag">اقتراحنا</span></span></label>
+<label class="opt"><input type="radio" name="ar1" value="b" data-q="1"><span><span class="txt">الاستراحات وساعات العمل والأذونات فقط، ويتغير رصيد الإجازات من سنة الإجازات التالية</span></span></label>
+<label class="opt"><input type="radio" name="ar1" value="z" data-q="1"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
 <label class="nt">ملاحظة (اختياري)<textarea rows="2" data-note="1"></textarea></label></fieldset>
-<fieldset class="q"><legend>2. في مثال منى، متى تبدأ أول سنة إجازات على ذكرى الالتحاق؟</legend><p>التحقت منى في 1 أبريل 2020، وأجرت الموارد البشرية التغيير في 1 مارس 2026.</p>
-<label class="opt"><input type="radio" name="ar2" value="a" data-q="2"><span><span class="txt">1 أبريل 2027، فتصبح سنة إجازات 2026 أطول، حتى 31 مارس 2027</span> <span class="tag">اقتراحنا</span></span></label>
-<label class="opt"><input type="radio" name="ar2" value="b" data-q="2"><span><span class="txt">1 أبريل 2026، فتصبح سنة إجازات 2026 أقصر، حتى 31 مارس 2026</span></span></label>
-<label class="opt"><input type="radio" name="ar2" value="c" data-q="2"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
+<fieldset class="q"><legend>2. هل تبقى للموارد البشرية إمكانية اختيار سنة كاملة؟</legend><p>الملفات الموجودة لدى الموظفين حاليًا تستمر كما هي.</p>
+<label class="opt"><input type="radio" name="ar2" value="a" data-q="2"><span><span class="txt">لا، تختار الموارد البشرية يومًا دائمًا</span> <span class="tag">اقتراحنا</span></span></label>
+<label class="opt"><input type="radio" name="ar2" value="b" data-q="2"><span><span class="txt">نعم، يمكنها اختيار يوم أو سنة كاملة</span></span></label>
+<label class="opt"><input type="radio" name="ar2" value="z" data-q="2"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
 <label class="nt">ملاحظة (اختياري)<textarea rows="2" data-note="2"></textarea></label></fieldset>
-<fieldset class="q"><legend>3. ما أقصى مدة لسنة الإجازات؟</legend><p>قد تصل سنة إجازات من التحقوا في أواخر السنة إلى 24 شهرًا، ولا تُرحَّل أيامهم غير المستخدمة أو تُصرف قيمتها حتى تنتهي. ومع حد 18 شهرًا، تنتهي سنة إجازات 2026 لمن التحق في 1 أكتوبر يوم 30 سبتمبر 2026. وإذا مر هذا اليوم، تنتهي في 31 ديسمبر 2026.</p>
-<label class="opt"><input type="radio" name="ar3" value="a" data-q="3"><span><span class="txt">18 شهرًا بحد أقصى</span> <span class="tag">اقتراحنا</span></span></label>
-<label class="opt"><input type="radio" name="ar3" value="b" data-q="3"><span><span class="txt">حتى 24 شهرًا</span></span></label>
-<label class="opt"><input type="radio" name="ar3" value="c" data-q="3"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
+<fieldset class="q"><legend>3. ما الأيام التي يمكن للموارد البشرية اختيارها؟</legend><p>إذا كان ملف الموظف خطأ منذ يناير، يمكن للموارد البشرية تصحيح رصيد هذه السنة بخيار «بدون نسبة». ومع اختيار «اليوم الحالي أو يوم لاحق فقط» تبقى استراحات الأيام الماضية وساعاتها وحضورها كما كانت.</p>
+<label class="opt"><input type="radio" name="ar3" value="a" data-q="3"><span><span class="txt">اليوم الحالي أو يوم لاحق فقط</span> <span class="tag">اقتراحنا</span></span></label>
+<label class="opt"><input type="radio" name="ar3" value="b" data-q="3"><span><span class="txt">الأيام الماضية أيضًا</span></span></label>
+<label class="opt"><input type="radio" name="ar3" value="z" data-q="3"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
 <label class="nt">ملاحظة (اختياري)<textarea rows="2" data-note="3"></textarea></label></fieldset>
-<fieldset class="q"><legend>4. عند عودة الموظف إلى سنة الشركة، هل يمكن أن تصبح سنة إجازاته أقصر؟</legend><p>مثلًا تعود منى في 1 يونيو 2026 خلال سنة إجازات بدأت في 1 أبريل. تنتهي هذه السنة في 31 ديسمبر 2026 بعد 9 أشهر، وتصبح الأيام 15.82 بدلًا من 21 عند الحساب بالنسبة. وإذا مر 1 يناير، تنتهي سنة الإجازات الحالية في موعدها وتكون السنة التالية هي القصيرة.</p>
-<label class="opt"><input type="radio" name="ar4" value="a" data-q="4"><span><span class="txt">نعم، يمكن أن تكون أقصر</span> <span class="tag">اقتراحنا</span></span></label>
-<label class="opt"><input type="radio" name="ar4" value="b" data-q="4"><span><span class="txt">لا، يجب ألا تكون أقصر</span></span></label>
-<label class="opt"><input type="radio" name="ar4" value="c" data-q="4"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
+<fieldset class="q"><legend>4. كم مرة يمكن تغيير ملف الموظف في سنة إجازات واحدة؟</legend><p>مثلًا تغيير في 15 مايو وآخر في 1 سبتمبر.</p>
+<label class="opt"><input type="radio" name="ar4" value="a" data-q="4"><span><span class="txt">أي عدد من المرات حسب الحاجة</span> <span class="tag">اقتراحنا</span></span></label>
+<label class="opt"><input type="radio" name="ar4" value="b" data-q="4"><span><span class="txt">مرة واحدة فقط</span></span></label>
+<label class="opt"><input type="radio" name="ar4" value="z" data-q="4"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
 <label class="nt">ملاحظة (اختياري)<textarea rows="2" data-note="4"></textarea></label></fieldset>
-<fieldset class="q"><legend>5. عند تغيير عدة موظفين معًا، كيف تختار الموارد البشرية بالنسبة أو بدونها؟</legend><p>مع خيار واحد للجميع، تغيّر الموارد البشرية ملف الموظف المستثنى وحده.</p>
-<label class="opt"><input type="radio" name="ar5" value="a" data-q="5"><span><span class="txt">خيار واحد للجميع لكل نوع إجازة</span> <span class="tag">اقتراحنا</span></span></label>
-<label class="opt"><input type="radio" name="ar5" value="b" data-q="5"><span><span class="txt">خيار منفصل لكل موظف</span></span></label>
-<label class="opt"><input type="radio" name="ar5" value="c" data-q="5"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
+<fieldset class="q"><legend>5. أين يمكن للموارد البشرية اختيار اليوم؟</legend><p>يمكنها تغيير ملف موظف واحد، أو عدة موظفين معًا، أو تعديل الملف نفسه لكل من يستخدمه.</p>
+<label class="opt"><input type="radio" name="ar5" value="a" data-q="5"><span><span class="txt">في الأماكن الثلاثة وبالقواعد نفسها</span> <span class="tag">اقتراحنا</span></span></label>
+<label class="opt"><input type="radio" name="ar5" value="b" data-q="5"><span><span class="txt">عند تغيير الموظفين فقط، وليس عند تعديل الملف</span></span></label>
+<label class="opt"><input type="radio" name="ar5" value="z" data-q="5"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
 <label class="nt">ملاحظة (اختياري)<textarea rows="2" data-note="5"></textarea></label></fieldset>
-<fieldset class="q"><legend>6. إذا تغيرت مدة سنة الإجازات دون أن يختار أحد، ماذا نستخدم؟</legend><p>مثلًا عندما تصحح الموارد البشرية تاريخ التحاق خطأ.</p>
-<label class="opt"><input type="radio" name="ar6" value="a" data-q="6"><span><span class="txt">بالنسبة</span> <span class="tag">اقتراحنا</span></span></label>
-<label class="opt"><input type="radio" name="ar6" value="b" data-q="6"><span><span class="txt">بدون نسبة</span></span></label>
-<label class="opt"><input type="radio" name="ar6" value="c" data-q="6"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
+<fieldset class="q"><legend>6. متى يبدأ ملف الموظف الجديد أو العائد؟</legend><p class="gap"></p>
+<label class="opt"><input type="radio" name="ar6" value="a" data-q="6"><span><span class="txt">في أول يوم عمل أو في يوم العودة، كما هو اليوم</span> <span class="tag">اقتراحنا</span></span></label>
+<label class="opt"><input type="radio" name="ar6" value="b" data-q="6"><span><span class="txt">في يوم آخر (اكتبه في الملاحظة)</span></span></label>
+<label class="opt"><input type="radio" name="ar6" value="z" data-q="6"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
 <label class="nt">ملاحظة (اختياري)<textarea rows="2" data-note="6"></textarea></label></fieldset>
-<fieldset class="q"><legend>7. هل كل ما عدا ذلك في هذه الصفحة هو ما تريده؟</legend><p>إذا لم يكن كذلك، اكتب في الملاحظة الجزء الذي تريد تغييره.</p>
-<label class="opt"><input type="radio" name="ar7" value="a" data-q="7"><span><span class="txt">نعم، أوافق على الباقي</span></span></label>
-<label class="opt"><input type="radio" name="ar7" value="b" data-q="7"><span><span class="txt">لا، أريد تغيير شيء</span></span></label>
-<label class="opt"><input type="radio" name="ar7" value="c" data-q="7"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
+<h3 class="grp">رصيد الإجازات</h3>
+<fieldset class="q"><legend>7. عندما يؤثر التغيير في الرصيد، من يقرر الحساب بالنسبة أو بدونها؟</legend><p>في مثال عمر: 26.7 يومًا للسنة بالنسبة، أو 30 يومًا بدونها. وينطبق ذلك أيضًا عندما تصبح سنة الإجازات أطول. في مثال منى: 26.18 يومًا بالنسبة، أو 21 يومًا بدونها.</p>
+<label class="opt"><input type="radio" name="ar7" value="a" data-q="7"><span><span class="txt">تختار الموارد البشرية في كل مرة</span> <span class="tag">اقتراحنا</span></span></label>
+<label class="opt"><input type="radio" name="ar7" value="b" data-q="7"><span><span class="txt">بالنسبة دائمًا</span></span></label>
+<label class="opt"><input type="radio" name="ar7" value="c" data-q="7"><span><span class="txt">بدون نسبة دائمًا</span></span></label>
+<label class="opt"><input type="radio" name="ar7" value="z" data-q="7"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
 <label class="nt">ملاحظة (اختياري)<textarea rows="2" data-note="7"></textarea></label></fieldset>
+<fieldset class="q"><legend>8. هل ترى الموارد البشرية الأرصدة قبل الحفظ؟</legend><p>الرصيد المتبقي الآن، وبعد التغيير بالنسبة، وبعد التغيير بدون نسبة.</p>
+<label class="opt"><input type="radio" name="ar8" value="a" data-q="8"><span><span class="txt">نعم، لكل موظف</span> <span class="tag">اقتراحنا</span></span></label>
+<label class="opt"><input type="radio" name="ar8" value="b" data-q="8"><span><span class="txt">لا، غير مطلوب</span></span></label>
+<label class="opt"><input type="radio" name="ar8" value="z" data-q="8"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
+<label class="nt">ملاحظة (اختياري)<textarea rows="2" data-note="8"></textarea></label></fieldset>
+<fieldset class="q"><legend>9. كيف نحسب النسبة؟</legend><p>في مثال منى، تعطي سنة إجازات من 15 شهرًا 26.18 يومًا عند الحساب بالأيام، أو 26.25 يومًا عند الحساب بالشهور. وسنزيل الإعداد الذي يتيح للشركة الاختيار بينهما.</p>
+<label class="opt"><input type="radio" name="ar9" value="a" data-q="9"><span><span class="txt">بالأيام للجميع</span> <span class="tag">اقتراحنا</span></span></label>
+<label class="opt"><input type="radio" name="ar9" value="b" data-q="9"><span><span class="txt">بالشهور للجميع</span></span></label>
+<label class="opt"><input type="radio" name="ar9" value="c" data-q="9"><span><span class="txt">إبقاء الإعداد لتختار كل شركة</span></span></label>
+<label class="opt"><input type="radio" name="ar9" value="z" data-q="9"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
+<label class="nt">ملاحظة (اختياري)<textarea rows="2" data-note="9"></textarea></label></fieldset>
+<fieldset class="q"><legend>10. ماذا لو استخدم الموظف أكثر من الرصيد الجديد؟</legend><p>مثلًا استخدم الموظف 25 يومًا والرصيد الجديد 21 يومًا.</p>
+<label class="opt"><input type="radio" name="ar10" value="a" data-q="10"><span><span class="txt">تحذير الموارد البشرية والسماح لها بالمتابعة، ويصبح الرصيد 4 أيام بالسالب</span> <span class="tag">اقتراحنا</span></span></label>
+<label class="opt"><input type="radio" name="ar10" value="b" data-q="10"><span><span class="txt">عدم السماح بالتغيير</span></span></label>
+<label class="opt"><input type="radio" name="ar10" value="z" data-q="10"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
+<label class="nt">ملاحظة (اختياري)<textarea rows="2" data-note="10"></textarea></label></fieldset>
+<fieldset class="q"><legend>11. ماذا يحدث للإجازات الشهرية والأذونات في شهر التغيير؟</legend><p>مثلًا تزيد الأذونات من 8 إلى 10 ساعات في الشهر يوم 15 مايو. يكون رصيد مايو 9.1 ساعة بالنسبة، أو 10 ساعات بدونها.</p>
+<label class="opt"><input type="radio" name="ar11" value="a" data-q="11"><span><span class="txt">الاختيار نفسه كالإجازة السنوية: بالنسبة أو بدونها</span> <span class="tag">اقتراحنا</span></span></label>
+<label class="opt"><input type="radio" name="ar11" value="b" data-q="11"><span><span class="txt">الرصيد الجديد كاملًا لذلك الشهر دائمًا</span></span></label>
+<label class="opt"><input type="radio" name="ar11" value="z" data-q="11"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
+<label class="nt">ملاحظة (اختياري)<textarea rows="2" data-note="11"></textarea></label></fieldset>
+<fieldset class="q"><legend>12. عند تغيير عدة موظفين معًا، كيف تختار الموارد البشرية بالنسبة أو بدونها؟</legend><p>مع خيار واحد للجميع، تغيّر الموارد البشرية ملف الموظف المستثنى وحده.</p>
+<label class="opt"><input type="radio" name="ar12" value="a" data-q="12"><span><span class="txt">خيار واحد للجميع لكل نوع إجازة</span> <span class="tag">اقتراحنا</span></span></label>
+<label class="opt"><input type="radio" name="ar12" value="b" data-q="12"><span><span class="txt">خيار منفصل لكل موظف</span></span></label>
+<label class="opt"><input type="radio" name="ar12" value="z" data-q="12"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
+<label class="nt">ملاحظة (اختياري)<textarea rows="2" data-note="12"></textarea></label></fieldset>
+<fieldset class="q"><legend>13. إذا تغيرت مدة سنة الإجازات دون أن يختار أحد، ماذا نستخدم؟</legend><p>مثلًا عندما تصحح الموارد البشرية تاريخ التحاق خطأ.</p>
+<label class="opt"><input type="radio" name="ar13" value="a" data-q="13"><span><span class="txt">بالنسبة</span> <span class="tag">اقتراحنا</span></span></label>
+<label class="opt"><input type="radio" name="ar13" value="b" data-q="13"><span><span class="txt">بدون نسبة</span></span></label>
+<label class="opt"><input type="radio" name="ar13" value="z" data-q="13"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
+<label class="nt">ملاحظة (اختياري)<textarea rows="2" data-note="13"></textarea></label></fieldset>
+<h3 class="grp">الانتقال إلى ذكرى الالتحاق أو منها</h3>
+<fieldset class="q"><legend>14. في مثال منى، متى تبدأ أول سنة إجازات على ذكرى الالتحاق؟</legend><p>التحقت منى في 1 أبريل 2020، وأجرت الموارد البشرية التغيير في 1 مارس 2026.</p>
+<label class="opt"><input type="radio" name="ar14" value="a" data-q="14"><span><span class="txt">1 أبريل 2027، فتصبح سنة إجازات 2026 أطول، حتى 31 مارس 2027</span> <span class="tag">اقتراحنا</span></span></label>
+<label class="opt"><input type="radio" name="ar14" value="b" data-q="14"><span><span class="txt">1 أبريل 2026، فتصبح سنة إجازات 2026 أقصر، حتى 31 مارس 2026</span></span></label>
+<label class="opt"><input type="radio" name="ar14" value="z" data-q="14"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
+<label class="nt">ملاحظة (اختياري)<textarea rows="2" data-note="14"></textarea></label></fieldset>
+<fieldset class="q"><legend>15. متى تبدأ قواعد الملف الجديد الأخرى لمنى؟</legend><p>الاستراحات وساعات العمل والأذونات وأنواع الإجازات.</p>
+<label class="opt"><input type="radio" name="ar15" value="a" data-q="15"><span><span class="txt">1 مارس 2026، اليوم الذي اختارته الموارد البشرية</span> <span class="tag">اقتراحنا</span></span></label>
+<label class="opt"><input type="radio" name="ar15" value="b" data-q="15"><span><span class="txt">في أول يوم من أول سنة إجازات لمنى على ذكرى الالتحاق</span></span></label>
+<label class="opt"><input type="radio" name="ar15" value="z" data-q="15"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
+<label class="nt">ملاحظة (اختياري)<textarea rows="2" data-note="15"></textarea></label></fieldset>
+<fieldset class="q"><legend>16. ما أقصى مدة لسنة الإجازات؟</legend><p>قد تصل سنة إجازات من التحقوا في أواخر السنة إلى 24 شهرًا. ومع حد 18 شهرًا، تنتهي سنة إجازات 2026 لمن التحق في 1 أكتوبر يوم 30 سبتمبر 2026. وإذا مر هذا اليوم، تنتهي في 31 ديسمبر 2026.</p>
+<label class="opt"><input type="radio" name="ar16" value="a" data-q="16"><span><span class="txt">18 شهرًا بحد أقصى</span> <span class="tag">اقتراحنا</span></span></label>
+<label class="opt"><input type="radio" name="ar16" value="b" data-q="16"><span><span class="txt">حتى 24 شهرًا</span></span></label>
+<label class="opt"><input type="radio" name="ar16" value="z" data-q="16"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
+<label class="nt">ملاحظة (اختياري)<textarea rows="2" data-note="16"></textarea></label></fieldset>
+<fieldset class="q"><legend>17. عندما تصبح سنة الإجازات أطول، متى تُرحَّل الأيام غير المستخدمة أو تُصرف قيمتها؟</legend><p>في مثال منى تنتهي سنة إجازات 2026 في 31 مارس 2027.</p>
+<label class="opt"><input type="radio" name="ar17" value="a" data-q="17"><span><span class="txt">عند نهاية سنة الإجازات الأطول، في 31 مارس 2027</span> <span class="tag">اقتراحنا</span></span></label>
+<label class="opt"><input type="radio" name="ar17" value="b" data-q="17"><span><span class="txt">في 31 ديسمبر 2026 كالمعتاد</span></span></label>
+<label class="opt"><input type="radio" name="ar17" value="z" data-q="17"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
+<label class="nt">ملاحظة (اختياري)<textarea rows="2" data-note="17"></textarea></label></fieldset>
+<fieldset class="q"><legend>18. عند عودة الموظف إلى سنة الشركة، هل يمكن أن تصبح سنة إجازاته أقصر؟</legend><p>مثلًا تعود منى في 1 يونيو 2026 خلال سنة إجازات بدأت في 1 أبريل. تنتهي هذه السنة في 31 ديسمبر 2026 بعد 9 أشهر، وتصبح الأيام 15.82 بدلًا من 21 عند الحساب بالنسبة. وإذا مر 1 يناير، تنتهي سنة الإجازات الحالية في موعدها وتكون السنة التالية هي القصيرة.</p>
+<label class="opt"><input type="radio" name="ar18" value="a" data-q="18"><span><span class="txt">نعم، يمكن أن تكون أقصر</span> <span class="tag">اقتراحنا</span></span></label>
+<label class="opt"><input type="radio" name="ar18" value="b" data-q="18"><span><span class="txt">لا، يجب ألا تكون أقصر</span></span></label>
+<label class="opt"><input type="radio" name="ar18" value="z" data-q="18"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
+<label class="nt">ملاحظة (اختياري)<textarea rows="2" data-note="18"></textarea></label></fieldset>
+<h3 class="grp">الطلبات والتغييرات المحفوظة</h3>
+<fieldset class="q"><legend>19. الملف الجديد لا يحتوي على نوع إجازة طلبه الموظف من قبل. ماذا يحدث لهذه الطلبات؟</legend><p>الطلبات من اليوم المختار فصاعدًا فقط. وتبقى الطلبات الأقدم.</p>
+<label class="opt"><input type="radio" name="ar19" value="a" data-q="19"><span><span class="txt">تُحذف بعد أن يظهر تحذير للموارد البشرية وتؤكد</span> <span class="tag">اقتراحنا</span></span></label>
+<label class="opt"><input type="radio" name="ar19" value="b" data-q="19"><span><span class="txt">تبقى كما هي</span></span></label>
+<label class="opt"><input type="radio" name="ar19" value="c" data-q="19"><span><span class="txt">لا يُسمح بالتغيير حتى تلغيها الموارد البشرية</span></span></label>
+<label class="opt"><input type="radio" name="ar19" value="z" data-q="19"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
+<label class="nt">ملاحظة (اختياري)<textarea rows="2" data-note="19"></textarea></label></fieldset>
+<fieldset class="q"><legend>20. يوجد تغيير لاحق محفوظ. ماذا يحدث له عندما تضيف الموارد البشرية تغييرًا قبله؟</legend><p>مثلًا يوجد تغيير محفوظ ليوم 1 سبتمبر، وتضيف الموارد البشرية الآن تغييرًا من 15 مايو.</p>
+<label class="opt"><input type="radio" name="ar20" value="a" data-q="20"><span><span class="txt">يبقى، وتراه الموارد البشرية قبل الحفظ</span> <span class="tag">اقتراحنا</span></span></label>
+<label class="opt"><input type="radio" name="ar20" value="b" data-q="20"><span><span class="txt">يحل التغيير الجديد محله</span></span></label>
+<label class="opt"><input type="radio" name="ar20" value="z" data-q="20"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
+<label class="nt">ملاحظة (اختياري)<textarea rows="2" data-note="20"></textarea></label></fieldset>
+<fieldset class="q"><legend>21. حتى متى يمكن للموارد البشرية تعديل تغيير محفوظ أو حذفه؟</legend><p>مع الإجابة الأولى، تضيف الموارد البشرية تغييرًا جديدًا بعد أن يبدأ التغيير المحفوظ.</p>
+<label class="opt"><input type="radio" name="ar21" value="a" data-q="21"><span><span class="txt">حتى اليوم السابق لبدايته</span> <span class="tag">اقتراحنا</span></span></label>
+<label class="opt"><input type="radio" name="ar21" value="b" data-q="21"><span><span class="txt">بعد بدايته أيضًا</span></span></label>
+<label class="opt"><input type="radio" name="ar21" value="z" data-q="21"><span><span class="txt">لست متأكدًا، لنناقش الأمر</span></span></label>
+<label class="nt">ملاحظة (اختياري)<textarea rows="2" data-note="21"></textarea></label></fieldset>
+<h3 class="grp">أي شيء آخر</h3>
+<fieldset class="q"><legend>22. هل فاتنا شيء أو هناك ما يجب أن يعمل بطريقة مختلفة؟</legend><p class="gap"></p>
+<label class="opt"><input type="radio" name="ar22" value="a" data-q="22"><span><span class="txt">لا، هذا يغطي ما أحتاج إليه</span></span></label>
+<label class="opt"><input type="radio" name="ar22" value="b" data-q="22"><span><span class="txt">نعم، كتبته في الملاحظة</span></span></label>
+<label class="nt">ملاحظة (اختياري)<textarea rows="2" data-note="22"></textarea></label></fieldset>
 <div class="calc"><h3>أرسل إجاباتك</h3><p>أرسل هذا الملخص من بريدك أو من محادثتك، ليكون قرارك مكتوبًا لدينا.</p><p class="count" role="status"></p>
 <label>ملخص إجاباتك<textarea class="sum" rows="12" readonly></textarea></label>
-<div class="acts"><button type="button" class="go" data-copy>نسخ إجاباتي</button><a class="btn" data-mail href="#">فتح في بريدي</a><button type="button" data-clear>مسح الإجابات</button></div></div>
+<div class="acts"><button type="button" class="go" data-copy>نسخ إجاباتي</button><a class="btn" data-mail href="#">نسخ وفتح بريدي</a><button type="button" data-clear>مسح الإجابات</button></div></div>
 </form>
 <footer>كُتب في 29 ديسمبر 2026. هذا اقتراح، وليس وصفًا لطريقة عمل النظام اليوم.</footer>
 </main>
@@ -284,22 +441,23 @@ fieldset.q{min-width:0}.q legend{float:inline-start;width:100%;font-weight:600;f
 const titles={en:"Changing a leave profile from any date: for confirmation",ar:"تغيير ملف الإجازات من أي تاريخ: للتأكيد"};
 function show(l){document.querySelectorAll("main").forEach(m=>m.hidden=m.lang!==l);document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.title=titles[l]}
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{show(b.dataset.lang);const u=new URL(location);u.searchParams.set("lang",b.dataset.lang);history.replaceState(null,"",u)});
-const T={en:{h:"Leave profile change from any date: decisions",n:"Name",d:"Date",x:"No answer yet",o:"Note",c:n=>`${n} of 7 answered`,ok:"Copied. Now paste it into your email or chat.",bad:"Copying didn't work. Select the summary and copy it yourself.",sure:"Clear all your answers?"},
-ar:{h:"تغيير ملف الإجازات من أي تاريخ: القرارات",n:"الاسم",d:"التاريخ",x:"لا توجد إجابة بعد",o:"ملاحظة",c:n=>`تمت الإجابة عن ${n} من 7`,ok:"تم النسخ. الصقه الآن في بريدك أو محادثتك.",bad:"لم ينجح النسخ. حدد الملخص وانسخه بنفسك.",sure:"هل تريد مسح كل إجاباتك؟"}};
-const KEY="profile-change-date-v1";let st={name:"",a:{},n:{}};
+const N=22;
+const T={en:{h:"Leave profile change from any date: decisions",n:"Name",d:"Date",x:"No answer yet",o:"Note",c:n=>`${n} of ${N} answered`,paste:"Paste your answers here:",left:"Still open: ",ok:"Copied. Now paste it into your email or chat.",bad:"Copying didn't work. Select the summary and copy it yourself.",sure:"Clear all your answers?"},
+ar:{h:"تغيير ملف الإجازات من أي تاريخ: القرارات",n:"الاسم",d:"التاريخ",x:"لا توجد إجابة بعد",o:"ملاحظة",c:n=>`تمت الإجابة عن ${n} من ${N}`,paste:"الصق إجاباتك هنا:",left:"أسئلة لم تُجب بعد: ",ok:"تم النسخ. الصقه الآن في بريدك أو محادثتك.",bad:"لم ينجح النسخ. حدد الملخص وانسخه بنفسك.",sure:"هل تريد مسح كل إجاباتك؟"}};
+const KEY="profile-change-date-v2";let st={name:"",a:{},n:{}};
 try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 function draw(){document.querySelectorAll("main").forEach(m=>{const t=T[m.lang],d=new Date(),day=[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,"0")).join("-");
 const who=m.querySelector("[data-name]");if(who.value!==st.name)who.value=st.name;
-let out=[t.h,`${t.n}: ${st.name||"-"}`,`${t.d}: ${day}`],done=0;
+const open=[];let out=[t.h,`${t.n}: ${st.name||"-"}`,`${t.d}: ${day}`],done=0;
 m.querySelectorAll("fieldset").forEach((f,i)=>{const q=i+1;let ans=t.x;f.querySelectorAll("[data-q]").forEach(r=>{r.checked=st.a[q]===r.value;if(r.checked){ans=r.parentNode.querySelector(".txt").textContent;done++}});
-const n=f.querySelector("textarea");if(n.value!==(st.n[q]||""))n.value=st.n[q]||"";
+if(!st.a[q])open.push(q);const n=f.querySelector("textarea");if(n.value!==(st.n[q]||""))n.value=st.n[q]||"";
 out.push("",f.querySelector("legend").textContent,`- ${ans}`);if((st.n[q]||"").trim())out.push(`${t.o}: ${st.n[q].trim()}`)});
 out.push("",location.href.split(/[?#]/)[0]);const text=out.join("\n");
-m.querySelector(".sum").value=text;m.querySelector(".count").textContent=t.c(done);
-m.querySelector("[data-mail]").href="mailto:?subject="+encodeURIComponent(t.h)+"&body="+encodeURIComponent(text.replace(/\n/g,"\r\n"))})}
+m.querySelector(".sum").value=text;m.querySelector(".count").textContent=t.c(done)+(open.length&&done?`. ${t.left}${open.join(", ")}`:"");
+m.querySelector("[data-mail]").href="mailto:?subject="+encodeURIComponent(t.h)+"&body="+encodeURIComponent(t.paste)})}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}draw()}
 document.addEventListener("input",e=>{const x=e.target;if(x.dataset.q)st.a[x.dataset.q]=x.value;else if(x.dataset.note)st.n[x.dataset.note]=x.value;else if("name"in x.dataset)st.name=x.value;else return;save()});
-document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{const m=b.closest("main"),s=m.querySelector(".sum");draw();let ok=true;try{await navigator.clipboard.writeText(s.value)}catch(e){s.select();ok=document.execCommand("copy")}m.querySelector(".count").textContent=ok?T[m.lang].ok:T[m.lang].bad});
+document.querySelectorAll("[data-copy],[data-mail]").forEach(b=>b.onclick=async()=>{const m=b.closest("main"),s=m.querySelector(".sum");draw();let ok=true;try{await navigator.clipboard.writeText(s.value)}catch(e){s.select();ok=document.execCommand("copy")}m.querySelector(".count").textContent=ok?T[m.lang].ok:T[m.lang].bad});
 document.querySelectorAll("[data-clear]").forEach(b=>b.onclick=()=>{if(confirm(T[b.closest("main").lang].sure)){st={name:"",a:{},n:{}};save()}});
 draw();
 if(new URLSearchParams(location.search).get("lang")==="ar")show("ar");
