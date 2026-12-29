@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leave year on the joining anniversary: guide for account managers</title>
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#1d2a26;--soft:#5b6963;--line:#dbe1dc;--main:#0f6b57;--mainbg:#e2f0eb;--warm:#a85a12;--warmbg:#fbeedd;--red:#a3322b;--redbg:#fae7e5;--pay:#8b97a3}
+@media(prefers-color-scheme:dark){:root{--bg:#131917;--card:#1b2320;--ink:#e6ece9;--soft:#a2b0aa;--line:#33403b;--main:#63c7ac;--mainbg:#1c3a32;--warm:#e6a765;--warmbg:#3a2a18;--red:#ef9a92;--redbg:#3d2220;--pay:#6f7c88}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+main[hidden]{display:none}
+main{max-width:860px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:2.1rem;line-height:1.2;margin:0 0 12px}
+h2{font-size:1.4rem;line-height:1.3;margin:52px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:1.08rem;margin:26px 0 6px}
+p{margin:0 0 14px}
+.lead{font-size:1.15rem;color:var(--soft)}
+.kicker{color:var(--main);font-weight:600;margin:0 0 6px}
+nav{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:26px 0}
+nav ol{margin:6px 0 0;padding-inline-start:22px;columns:2;column-gap:32px}
+a{color:var(--main)}
+.box{border-radius:10px;padding:14px 18px;margin:18px 0;background:var(--mainbg)}
+.box.warm{background:var(--warmbg)}.box.stop{background:var(--redbg)}
+.box p:last-child,.card p:last-child{margin-bottom:0}
+.box strong:first-child{color:var(--main)}.box.warm strong:first-child{color:var(--warm)}.box.stop strong:first-child{color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+.card h3{margin-top:0}.card ul{margin:0;padding-inline-start:20px}
+li{margin-bottom:6px}
+.scroll{overflow-x:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:.95rem}
+th,td{text-align:start;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{background:var(--mainbg);font-weight:600}
+.time{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:18px 0}
+.time .name{font-size:.9rem;font-weight:600;margin:12px 0 4px}.time .name:first-child{margin-top:0}
+.bars{display:flex;gap:3px}
+.bars div{border-radius:6px;padding:8px 10px;font-size:.84rem;line-height:1.35;color:#fff;background:#0f6b57;min-width:0}
+.bars .odd{background:#a85a12}.bars .pay{background:#5d6975}
+.time .note{font-size:.9rem;color:var(--soft);margin:14px 0 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0 0}
+.calc{background:var(--card);border:2px solid var(--main);border-radius:12px;padding:20px;margin:18px 0}
+.calc .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.calc label{display:block;font-size:.92rem;font-weight:600}
+.calc select,.calc input{display:block;width:100%;margin-top:5px;padding:9px 10px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px}
+.calc output{display:block;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.steps{padding-inline-start:24px}.steps li{margin-bottom:10px}
+.check{list-style:none;padding:0}.check li{padding-inline-start:30px;position:relative}
+.check li:before{content:"";position:absolute;inset-inline-start:2px;top:6px;width:14px;height:14px;border:2px solid var(--main);border-radius:3px}
+footer{margin-top:50px;color:var(--soft);font-size:.9rem}
+@media(max-width:640px){.two{grid-template-columns:1fr}nav ol{columns:1}h1{font-size:1.7rem}.bars div{padding:7px;font-size:.76rem}}
+@media print{body{background:#fff;font-size:12pt}.calc,nav,.lang{display:none}h2,details,.card,.time{break-inside:avoid}.bars div{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+.lang{max-width:860px;margin:0 auto;padding:18px 20px 0;display:flex;gap:6px;justify-content:flex-end}
+.lang button{font:inherit;font-size:.92rem;padding:6px 14px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--mainbg);border-color:var(--main);font-weight:600}
+[lang=ar]{line-height:1.8}
+</style>
+</head>
+<body>
+<div class="lang" role="group" aria-label="Language / اللغة"><button type="button" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang="ar" lang="ar" aria-pressed="false">العربية</button></div>
+<main lang="en">
+<p class="kicker">Guide for account managers</p>
+<h1>Leave year on the joining anniversary</h1>
+<p class="lead">Each employee gets their own leave year. It starts on the date they joined the company and renews on that date every year.</p>
+
+<div class="box stop"><p><strong>Not available to clients yet.</strong> This option is hidden on the screen, and the system refuses it. Use this guide to prepare and to understand what clients ask for. Don't promise a release date, and check this guide again before the release because details may change.</p></div>
+
+<nav aria-label="Contents"><strong>In this guide</strong>
+<ol>
+<li><a href="#idea">The idea</a></li>
+<li><a href="#who">Which clients need it</a></li>
+<li><a href="#compare">Compare the three options</a></li>
+<li><a href="#changes">What changes and what doesn't</a></li>
+<li><a href="#move">Moving a client to it</a></li>
+<li><a href="#balance">What happens to the balance</a></li>
+<li><a href="#calc">Check an employee's dates</a></li>
+<li><a href="#new">New employees</a></li>
+<li><a href="#joining">The joining date matters</a></li>
+<li><a href="#cases">Special situations</a></li>
+<li><a href="#questions">Questions clients ask</a></li>
+<li><a href="#checklist">Checklist for the client</a></li>
+</ol></nav>
+
+<h2 id="idea">The idea</h2>
+<p>The <strong>leave year</strong> is the 12 months an employee's leave balance belongs to. When it starts, the new balance is added. When it ends, unused days are carried over, paid or removed, depending on the client's settings.</p>
+<p>With the other options, employees on the same profile normally renew on the same day. With the anniversary, each person renews on their own date:</p>
+<div class="time">
+<div class="name">Mona, joined 1 March 2022</div>
+<div class="bars"><div style="flex:59" title="Until 28 February"></div><div style="flex:306">New balance on 1 March</div></div>
+<div class="name">Karim, joined 15 June 2021</div>
+<div class="bars"><div style="flex:165">Until 14 June</div><div style="flex:200">New balance on 15 June</div></div>
+<div class="name">Sara, joined 1 October 2023</div>
+<div class="bars"><div style="flex:273">Until 30 September</div><div style="flex:92">From 1 October</div></div>
+<p class="note">One calendar year, from January to December. Each employee's balance renews on a different day.</p>
+</div>
+<p>The choice covers <strong>all leave types and the permission balance</strong> in the profile.</p>
+
+<h2 id="who">Which clients need it</h2>
+<p>You'll hear something like this:</p>
+<ul>
+<li>"Our policy gives each employee their leave from their joining date."</li>
+<li>"Someone who joins in October should get a full 12 months to use their days."</li>
+<li>"When an employee completes 5 years, their extra days should start that same day."</li>
+</ul>
+<div class="two">
+<div class="card"><h3>What the client gains</h3><ul>
+<li>Every employee gets a full 12 months from the day they joined.</li>
+<li>Extra days for long service start together with the new leave year, instead of in the middle of it.</li>
+<li>HR doesn't work out an opening balance for new employees.</li>
+</ul></div>
+<div class="card"><h3>What they should accept</h3><ul>
+<li>There is no single day when everyone's balance renews.</li>
+<li>Carrying over and paying unused days happens throughout the year, not once.</li>
+<li>Every employee needs a correct joining date.</li>
+</ul></div>
+</div>
+
+<h2 id="compare">Compare the three options</h2>
+<div class="scroll"><table>
+<tr><th></th><th>Fiscal year</th><th>Specific day</th><th>Joining anniversary</th></tr>
+<tr><td><strong>Leave year starts</strong></td><td>With the payroll year</td><td>On a day the client picks</td><td>On each employee's joining date</td></tr>
+<tr><td><strong>Same day for everyone on the profile</strong></td><td>Yes, unless payroll groups differ</td><td>Yes</td><td>No</td></tr>
+<tr><td><strong>Needs a joining date</strong></td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><td><strong>Year that connects old and new</strong></td><td>Not needed</td><td>Less than a month longer or shorter</td><td>About 6 to 18 months long</td></tr>
+<tr><td><strong>Available today</strong></td><td>Yes</td><td>Yes</td><td>Not yet</td></tr>
+</table></div>
+
+<h2 id="changes">What changes and what doesn't</h2>
+<div class="two">
+<div class="card"><h3>Follows the leave year</h3><ul>
+<li>The yearly balance</li>
+<li>The monthly balance and monthly permissions. Someone who joined on the 17th gets them on the 17th of each month.</li>
+<li>Carrying over, paying or removing unused days</li>
+<li>When carried-over days expire</li>
+<li>Penalties that are taken from the leave balance</li>
+<li>Balance history and the remaining balance in the yearly report</li>
+</ul></div>
+<div class="card"><h3>Stays on payroll</h3><ul>
+<li>Salaries and payroll dates</li>
+<li>Overtime</li>
+<li>Grace minutes</li>
+<li>Limits on the number of requests</li>
+<li>Counting repeated violations</li>
+</ul></div>
+</div>
+
+<h2 id="move">Moving a client to it</h2>
+<p><strong>The change starts from the next leave year.</strong> The current year finishes as planned. After it comes <strong>one connecting year</strong>, which can be shorter or longer than 12 months. It takes each employee from the old calendar to their own anniversary. From then on, every year is a normal 12 months.</p>
+<div class="time" role="img" aria-label="Sara's connecting year is 1 January to 30 September 2028, 9 months. Then 1 October 2028 to 30 September 2029.">
+<div class="name">Sara, joined 1 October</div>
+<div class="bars"><div class="pay" style="flex:12">2027<br>12 months</div><div class="odd" style="flex:9">1 Jan to 30 Sep 2028<br>9 months</div><div style="flex:12">1 Oct 2028 to 30 Sep 2029<br>12 months</div></div>
+<div class="name">Mona, joined 1 March</div>
+<div class="bars"><div class="pay" style="flex:12">2027<br>12 months</div><div class="odd" style="flex:14">1 Jan 2028 to 28 Feb 2029<br>14 months</div><div style="flex:7">From 1 Mar 2029<br>12 months</div></div>
+<p class="note">A company whose year starts on 1 January moves to the anniversary from leave year 2028. The orange part is the connecting year.</p>
+</div>
+<p>Why isn't Mona's connecting year just 2 months, until 1 March 2028? The system avoids very short years. If the first anniversary comes too early, it continues to the next one.</p>
+
+<h2 id="balance">What happens to the balance</h2>
+<p>The yearly balance of the connecting year matches its length. Here is a company whose year starts on 1 January, moving from 2028, with <strong>24 days a year</strong>:</p>
+<div class="scroll"><table>
+<tr><th>Joined on</th><th>Connecting year</th><th>Length</th><th>Balance by months</th><th>Balance by days</th></tr>
+<tr><td>2 July</td><td>1 Jan to 1 Jul 2028</td><td>6 months</td><td>12</td><td>12</td></tr>
+<tr><td>1 October</td><td>1 Jan to 30 Sep 2028</td><td>9 months</td><td>18</td><td>17.97</td></tr>
+<tr><td>1 January</td><td>1 Jan to 31 Dec 2028</td><td>12 months</td><td>24</td><td>24</td></tr>
+<tr><td>1 March</td><td>1 Jan 2028 to 28 Feb 2029</td><td>14 months</td><td>28</td><td>27.95</td></tr>
+<tr><td>15 June</td><td>1 Jan 2028 to 14 Jun 2029</td><td>17 months</td><td>34</td><td>34.92</td></tr>
+<tr><td>1 July</td><td>1 Jan 2028 to 30 Jun 2029</td><td>18 months</td><td>36</td><td>35.97</td></tr>
+</table></div>
+<ul>
+<li><strong>By months</strong> counts months, so the numbers are rounder. A month is counted from the nearest month start, so joining on the 17th counts like joining at the start of the next month.</li>
+<li><strong>By days</strong> counts every day, so it is more exact but gives decimals.</li>
+</ul>
+<div class="box warm"><p><strong>Prepare the client for this.</strong> Two colleagues with the same yearly leave can see very different numbers in the connecting year, such as 12 and 36. It is fair: one covers 6 months and the other 18. Employees will still ask, so HR should explain it before the change.</p></div>
+<p>Monthly balances continue month by month, so employees don't miss a month. If the first month of the connecting year has an unusual length, By months gives a full month's balance and By days adjusts it to the number of days.</p>
+
+<h2 id="calc">Check an employee's dates</h2>
+<p>For an employee on "Fiscal year" today who would move to the anniversary.</p>
+<form class="calc" onsubmit="return false">
+<div class="fields">
+<label>Joining date<input name="joining" type="date" value="2023-10-01"></label>
+<label>First month of the year<select name="month"></select></label>
+<label>Month start day (payroll)<select name="payday"></select></label>
+<label>First leave year on the anniversary<input name="year" type="number" min="2027" max="2040" value="2028"></label>
+<label>Yearly balance in days<input name="amount" type="number" min="0" max="365" step="0.5" value="24"></label>
+</div>
+<output aria-live="polite"></output>
+</form>
+<p>The balance here assumes the same yearly days for the whole period. If the employee moves to a higher number of days for long service in the connecting year, the real number will be different. This tool is for companies where all employees share one payroll start day.</p>
+
+<h2 id="new">New employees</h2>
+<p>The balance is added automatically. HR isn't asked for an opening balance.</p>
+<ul>
+<li>If the employee starts work on their joining date, they get the full yearly balance for their first 12 months.</li>
+<li>If they start later than their joining date, they get the part that is left until their next anniversary.</li>
+<li>If a leave type has a waiting period, it still applies.</li>
+</ul>
+<div class="box warm"><p><strong>Important for clients new to Mawared.</strong> Their employees joined years ago and have already used some days. With this option, an opening balance typed on the screen or in an import is <strong>ignored</strong>. HR needs to correct the balance afterwards with a balance adjustment.</p></div>
+
+<h2 id="joining">The joining date matters</h2>
+<h3>Joining date, not start date</h3>
+<p>An employee has a joining date and a start date in the system. Only the <strong>joining date</strong> decides the leave year.</p>
+<h3>If it is missing</h3>
+<p>The system refuses to move the whole group and lists the employees without a joining date. Nobody is moved until their dates are filled in. After that, the joining date can't be left empty.</p>
+<h3>If it was wrong and HR corrects it</h3>
+<ul>
+<li><strong>In the employee's first leave year:</strong> everything is calculated again with the right date.</li>
+<li><strong>Later:</strong> finished years and the current year stay as they are. The next year becomes longer or shorter to reach the new anniversary.</li>
+</ul>
+<p>For example, Sara's leave year ends on 30 September 2027, and HR corrects the joining date from 1 October to 1 December. The next leave year then runs from 1 October 2027 to 30 November 2028. After that, the balance renews every 1 December.</p>
+<h3>Joined on 29 February</h3>
+<p>In years without a 29 February, the leave year starts on 28 February.</p>
+
+<h2 id="cases">Special situations</h2>
+<h3>The name of a leave year</h3>
+<p>Each leave year is named after the company year whose start is closest. So a leave year that starts on 1 October 2027 is called <strong>2028</strong> in a January company, because it is closer to January 2028. In the yearly report for 2028, that employee's remaining balance covers October 2027 to September 2028.</p>
+<h3>Paying unused days</h3>
+<p>If the client pays for unused days, each employee is paid around their own anniversary. The payroll month that includes the last day of their leave year decides when, plus any delay in the client's settings. Finance should expect these payments throughout the year.</p>
+<h3>Leave that crosses two leave years</h3>
+<p>The whole request is taken from the leave year of its <strong>first day</strong>. Approved future leave stays approved, even if it now counts in a different leave year.</p>
+<h3>Leave types missing from the new profile</h3>
+<p>Future requests for a leave type that isn't in the new profile are <strong>deleted</strong>. The system lists how many for each employee and saves nothing until the client confirms.</p>
+<h3>An employee who comes back</h3>
+<p>If a returning employee gets a profile with a different leave year start, their old leave year closes the day before they return. The new one starts on their return date and runs until their next anniversary.</p>
+<h3>Company or payroll changes</h3>
+<p>Changing the first month of the year, the payroll day or the payroll group doesn't move anyone's anniversary.</p>
+<h3>Going back to the fiscal year</h3>
+<p>It is possible from the next leave year, with one connecting year again. For example, an employee on 1 October who goes back to a January year would have one year of 15 months, from 1 October 2026 to 31 December 2027.</p>
+
+<h2 id="questions">Questions clients ask</h2>
+<details><summary>Can we use it now?</summary><p>Not yet. Today you can choose the fiscal year or a specific day of the month. We'll let you know when the anniversary is available.</p></details>
+<details><summary>Can only some of our employees use it?</summary><p>Yes, once it is available. The choice belongs to the profile, so you can create a separate profile for those employees.</p></details>
+<details><summary>Can annual leave follow the anniversary while sick leave follows the fiscal year?</summary><p>No. One choice covers all leave types in the profile.</p></details>
+<details><summary>Will it change our payroll?</summary><p>No. Salaries, payroll dates and overtime stay the same. If you pay for unused days, those payments will spread over the year.</p></details>
+<details><summary>Why does my colleague have more days than me this year?</summary><p>In the year of the change, each person's balance matches the length of their connecting year. Someone with a 14-month year gets 14 months of leave, and someone with a 9-month year gets 9 months. After that, everyone is back to the normal yearly number.</p></details>
+<details><summary>Can we use the anniversary of the contract or the end of probation?</summary><p>No. Only the joining date is used.</p></details>
+<details><summary>Can we start it in the middle of this year?</summary><p>No. It starts from the next leave year, so this year's balances stay as they are.</p></details>
+
+<h2 id="checklist">Checklist for the client</h2>
+<p>If a client is waiting for this option, they can prepare now:</p>
+<ul class="check">
+<li>Every employee has a joining date, and it is correct.</li>
+<li>They know which employees will use it: everyone, or only some.</li>
+<li>They decided between By months and By days for the connecting year.</li>
+<li>They reviewed a few real employees: one who joined early in the year, one in the middle and one late.</li>
+<li>Finance knows that payments for unused days will be spread over the year.</li>
+<li>HR has a short message ready for employees about the connecting year.</li>
+</ul>
+<footer>Written 29 December 2026, before the release of this option. It describes how the option is built today.</footer>
+</main>
+<main lang="ar" dir="rtl" hidden>
+<p class="kicker">دليل مديري الحسابات</p>
+<h1>بدء سنة الإجازات في ذكرى الالتحاق</h1>
+<p class="lead">لكل موظف سنة إجازات خاصة به. تبدأ في تاريخ التحاقه بالشركة، وتتجدد في التاريخ نفسه كل سنة.</p>
+
+<div class="box stop"><p><strong>غير متاح للعملاء حتى الآن.</strong> هذا الخيار مخفي على الشاشة، والنظام يرفضه. استخدم الدليل للاستعداد ولفهم ما يطلبه العملاء. لا تعد بموعد للإطلاق، وراجع الدليل مرة أخرى قبل الإطلاق لأن التفاصيل قد تتغير.</p></div>
+
+<nav aria-label="المحتويات"><strong>في هذا الدليل</strong>
+<ol>
+<li><a href="#ar-idea">الفكرة</a></li>
+<li><a href="#ar-who">من يحتاج إليها من العملاء</a></li>
+<li><a href="#ar-compare">مقارنة الخيارات الثلاثة</a></li>
+<li><a href="#ar-changes">ما الذي يتغير وما الذي لا يتغير</a></li>
+<li><a href="#ar-move">نقل العميل إلى هذا الخيار</a></li>
+<li><a href="#ar-balance">ماذا يحدث للرصيد</a></li>
+<li><a href="#ar-calc">احسب تواريخ موظف</a></li>
+<li><a href="#ar-new">الموظفون الجدد</a></li>
+<li><a href="#ar-joining">أهمية تاريخ الالتحاق</a></li>
+<li><a href="#ar-cases">حالات خاصة</a></li>
+<li><a href="#ar-questions">أسئلة يطرحها العملاء</a></li>
+<li><a href="#ar-checklist">قائمة مراجعة للعميل</a></li>
+</ol></nav>
+
+<h2 id="ar-idea">الفكرة</h2>
+<p><strong>سنة الإجازات</strong> هي الاثنا عشر شهرًا التي ينتمي إليها رصيد إجازات الموظف. عندما تبدأ، يُضاف الرصيد الجديد. وعندما تنتهي، تُرحَّل الأيام غير المستخدمة أو تُصرف قيمتها أو تُلغى، حسب إعدادات العميل.</p>
+<p>مع الخيارات الأخرى، يتجدد رصيد الموظفين على الملف نفسه في يوم واحد عادةً. أما مع ذكرى الالتحاق، فيتجدد رصيد كل موظف في تاريخه الخاص:</p>
+<div class="time">
+<div class="name">منى، الالتحاق في 1 مارس 2022</div>
+<div class="bars"><div style="flex:59" title="حتى 28 فبراير"></div><div style="flex:306">رصيد جديد في 1 مارس</div></div>
+<div class="name">كريم، الالتحاق في 15 يونيو 2021</div>
+<div class="bars"><div style="flex:165">حتى 14 يونيو</div><div style="flex:200">رصيد جديد في 15 يونيو</div></div>
+<div class="name">سارة، الالتحاق في 1 أكتوبر 2023</div>
+<div class="bars"><div style="flex:273">حتى 30 سبتمبر</div><div style="flex:92">من 1 أكتوبر</div></div>
+<p class="note">سنة ميلادية واحدة من يناير إلى ديسمبر. يتجدد رصيد كل موظف في يوم مختلف.</p>
+</div>
+<p>يسري الاختيار على <strong>كل أنواع الإجازات ورصيد الأذونات</strong> في الملف.</p>
+
+<h2 id="ar-who">من يحتاج إليها من العملاء</h2>
+<p>ستسمع كلامًا مثل:</p>
+<ul>
+<li>«سياستنا أن يحصل كل موظف على إجازاته من تاريخ التحاقه.»</li>
+<li>«من يلتحق في أكتوبر يجب أن يحصل على 12 شهرًا كاملة لاستخدام أيامه.»</li>
+<li>«عندما يكمل الموظف 5 سنوات، يجب أن تبدأ أيامه الإضافية في اليوم نفسه.»</li>
+</ul>
+<div class="two">
+<div class="card"><h3>ما يكسبه العميل</h3><ul>
+<li>يحصل كل موظف على 12 شهرًا كاملة من يوم التحاقه.</li>
+<li>تبدأ الأيام الإضافية لسنوات الخدمة مع بداية سنة الإجازات الجديدة، وليس في منتصفها.</li>
+<li>لا تحسب الموارد البشرية رصيدًا افتتاحيًا للموظفين الجدد.</li>
+</ul></div>
+<div class="card"><h3>ما يجب أن يقبله</h3><ul>
+<li>لا يوجد يوم واحد يتجدد فيه رصيد الجميع.</li>
+<li>ترحيل الأيام غير المستخدمة وصرف قيمتها يحدثان على مدار السنة، وليس مرة واحدة.</li>
+<li>يجب أن يكون لكل موظف تاريخ التحاق صحيح.</li>
+</ul></div>
+</div>
+
+<h2 id="ar-compare">مقارنة الخيارات الثلاثة</h2>
+<div class="scroll"><table>
+<tr><th></th><th>السنة المالية</th><th>يوم محدد</th><th>ذكرى الالتحاق</th></tr>
+<tr><td><strong>بداية سنة الإجازات</strong></td><td>مع سنة الرواتب</td><td>في يوم يختاره العميل</td><td>في تاريخ التحاق كل موظف</td></tr>
+<tr><td><strong>اليوم نفسه لكل من على الملف</strong></td><td>نعم، إلا إذا اختلفت مجموعات الرواتب</td><td>نعم</td><td>لا</td></tr>
+<tr><td><strong>يحتاج إلى تاريخ التحاق</strong></td><td>لا</td><td>لا</td><td>نعم</td></tr>
+<tr><td><strong>السنة التي تربط القديم بالجديد</strong></td><td>غير مطلوبة</td><td>أطول أو أقصر بأقل من شهر</td><td>طولها من 6 إلى 18 شهرًا تقريبًا</td></tr>
+<tr><td><strong>متاح اليوم</strong></td><td>نعم</td><td>نعم</td><td>ليس بعد</td></tr>
+</table></div>
+
+<h2 id="ar-changes">ما الذي يتغير وما الذي لا يتغير</h2>
+<div class="two">
+<div class="card"><h3>يتبع سنة الإجازات</h3><ul>
+<li>الرصيد السنوي</li>
+<li>الرصيد الشهري والأذونات الشهرية. من التحق يوم 17 يحصل عليها يوم 17 من كل شهر.</li>
+<li>ترحيل الأيام غير المستخدمة أو صرف قيمتها أو إلغاؤها</li>
+<li>موعد انتهاء الأيام المرحّلة</li>
+<li>الجزاءات التي تُخصم من رصيد الإجازات</li>
+<li>سجل الرصيد، والرصيد المتبقي في التقرير السنوي</li>
+</ul></div>
+<div class="card"><h3>يبقى مع الرواتب</h3><ul>
+<li>المرتبات ومواعيد الرواتب</li>
+<li>العمل الإضافي</li>
+<li>دقائق السماح</li>
+<li>الحد الأقصى لعدد الطلبات</li>
+<li>عدّ المخالفات المتكررة</li>
+</ul></div>
+</div>
+
+<h2 id="ar-move">نقل العميل إلى هذا الخيار</h2>
+<p><strong>يبدأ التغيير من سنة الإجازات القادمة.</strong> تنتهي السنة الحالية كما هو مخطط لها. بعدها تأتي <strong>سنة انتقالية واحدة</strong>، قد تكون أقصر أو أطول من 12 شهرًا. تنقل هذه السنة كل موظف من التقويم القديم إلى ذكرى التحاقه. وبعدها تكون كل سنة 12 شهرًا كالمعتاد.</p>
+<div class="time" role="img" aria-label="السنة الانتقالية لسارة من 1 يناير إلى 30 سبتمبر 2028، 9 أشهر. ثم من 1 أكتوبر 2028 إلى 30 سبتمبر 2029. والسنة الانتقالية لمنى من 1 يناير 2028 إلى 28 فبراير 2029، 14 شهرًا.">
+<div class="name">سارة، الالتحاق في 1 أكتوبر</div>
+<div class="bars"><div class="pay" style="flex:12">2027<br>12 شهرًا</div><div class="odd" style="flex:9">1 يناير إلى 30 سبتمبر 2028<br>9 أشهر</div><div style="flex:12">1 أكتوبر 2028 إلى 30 سبتمبر 2029<br>12 شهرًا</div></div>
+<div class="name">منى، الالتحاق في 1 مارس</div>
+<div class="bars"><div class="pay" style="flex:12">2027<br>12 شهرًا</div><div class="odd" style="flex:14">1 يناير 2028 إلى 28 فبراير 2029<br>14 شهرًا</div><div style="flex:7">من 1 مارس 2029<br>12 شهرًا</div></div>
+<p class="note">شركة تبدأ سنتها في 1 يناير وتنتقل إلى ذكرى الالتحاق بدءًا من سنة إجازات 2028. الجزء البرتقالي هو السنة الانتقالية.</p>
+</div>
+<p>لماذا لا تكون السنة الانتقالية لمنى شهرين فقط، حتى 1 مارس 2028؟ لأن النظام يتجنب السنوات القصيرة جدًا. إذا جاءت أول ذكرى مبكرة جدًا، تستمر السنة حتى الذكرى التالية.</p>
+
+<h2 id="ar-balance">ماذا يحدث للرصيد</h2>
+<p>الرصيد السنوي في السنة الانتقالية يتناسب مع طولها. هذا مثال لشركة تبدأ سنتها في 1 يناير وتنتقل بدءًا من 2028، والرصيد <strong>24 يومًا في السنة</strong>:</p>
+<div class="scroll"><table>
+<tr><th>تاريخ الالتحاق</th><th>السنة الانتقالية</th><th>الطول</th><th>الرصيد حسب الأشهر</th><th>الرصيد حسب الأيام</th></tr>
+<tr><td>2 يوليو</td><td>1 يناير إلى 1 يوليو 2028</td><td>6 أشهر</td><td>12</td><td>12</td></tr>
+<tr><td>1 أكتوبر</td><td>1 يناير إلى 30 سبتمبر 2028</td><td>9 أشهر</td><td>18</td><td>17.97</td></tr>
+<tr><td>1 يناير</td><td>1 يناير إلى 31 ديسمبر 2028</td><td>12 شهرًا</td><td>24</td><td>24</td></tr>
+<tr><td>1 مارس</td><td>1 يناير 2028 إلى 28 فبراير 2029</td><td>14 شهرًا</td><td>28</td><td>27.95</td></tr>
+<tr><td>15 يونيو</td><td>1 يناير 2028 إلى 14 يونيو 2029</td><td>17 شهرًا</td><td>34</td><td>34.92</td></tr>
+<tr><td>1 يوليو</td><td>1 يناير 2028 إلى 30 يونيو 2029</td><td>18 شهرًا</td><td>36</td><td>35.97</td></tr>
+</table></div>
+<ul>
+<li><strong>حسب الأشهر</strong> يحسب الأشهر، فتكون الأرقام أبسط. يُحسب الشهر من أقرب بداية شهر، فالالتحاق يوم 17 يُعامل مثل الالتحاق في بداية الشهر التالي.</li>
+<li><strong>حسب الأيام</strong> يحسب كل يوم، فيكون أدق لكن تظهر فيه كسور.</li>
+</ul>
+<div class="box warm"><p><strong>جهّز العميل لهذا.</strong> قد يرى زميلان لهما الإجازة السنوية نفسها رقمين مختلفين جدًا في السنة الانتقالية، مثل 12 و36. هذا عادل، لأن الأول يغطي 6 أشهر والثاني 18 شهرًا. لكن الموظفين سيسألون، لذلك على الموارد البشرية أن تشرح الأمر قبل التغيير.</p></div>
+<p>يستمر الرصيد الشهري شهرًا بعد شهر، فلا يفوت الموظف أي شهر. إذا كان طول أول شهر في السنة الانتقالية غير معتاد، فإن «حسب الأشهر» يعطي رصيد شهر كامل، و«حسب الأيام» يعدّله حسب عدد أيامه.</p>
+
+<h2 id="ar-calc">احسب تواريخ موظف</h2>
+<p>لموظف على «السنة المالية» اليوم وسينتقل إلى ذكرى الالتحاق.</p>
+<form class="calc" onsubmit="return false">
+<div class="fields">
+<label>تاريخ الالتحاق<input name="joining" type="date" value="2023-10-01"></label>
+<label>أول شهر في السنة<select name="month"></select></label>
+<label>يوم بداية الشهر (الرواتب)<select name="payday"></select></label>
+<label>أول سنة إجازات على ذكرى الالتحاق<input name="year" type="number" min="2027" max="2040" value="2028"></label>
+<label>الرصيد السنوي بالأيام<input name="amount" type="number" min="0" max="365" step="0.5" value="24"></label>
+</div>
+<output aria-live="polite"></output>
+</form>
+<p>يفترض الرصيد هنا أن عدد الأيام السنوي ثابت طوال الفترة. إذا زادت أيام الموظف بسبب سنوات الخدمة خلال السنة الانتقالية، فسيختلف الرقم الفعلي. هذه الأداة للشركات التي يشترك كل موظفيها في يوم واحد لبداية الرواتب.</p>
+
+<h2 id="ar-new">الموظفون الجدد</h2>
+<p>يُضاف الرصيد تلقائيًا، ولا يُطلب من الموارد البشرية رصيد افتتاحي.</p>
+<ul>
+<li>إذا بدأ الموظف العمل في تاريخ التحاقه، يحصل على الرصيد السنوي كاملًا لأول 12 شهرًا.</li>
+<li>إذا بدأ بعد تاريخ التحاقه، يحصل على الجزء المتبقي حتى ذكرى التحاقه القادمة.</li>
+<li>إذا كان لنوع الإجازة فترة انتظار، فإنها تظل سارية.</li>
+</ul>
+<div class="box warm"><p><strong>مهم للعملاء الجدد على موارد.</strong> موظفوهم التحقوا منذ سنوات واستخدموا بالفعل بعض أيامهم. مع هذا الخيار، <strong>يتجاهل النظام</strong> أي رصيد افتتاحي مكتوب على الشاشة أو في ملف استيراد. على الموارد البشرية تصحيح الرصيد بعد ذلك من خلال تعديل الرصيد.</p></div>
+
+<h2 id="ar-joining">أهمية تاريخ الالتحاق</h2>
+<h3>تاريخ الالتحاق وليس تاريخ البدء</h3>
+<p>لكل موظف في النظام تاريخ التحاق وتاريخ بدء. <strong>تاريخ الالتحاق</strong> وحده يحدد سنة الإجازات. قد يظهر في بعض الشاشات والرسائل باسم «تاريخ الانضمام» أو «تاريخ التعيين».</p>
+<h3>إذا كان غير موجود</h3>
+<p>يرفض النظام نقل المجموعة كلها، ويعرض أسماء الموظفين الذين ليس لديهم تاريخ التحاق. لا يُنقل أحد حتى تُستكمل التواريخ. وبعد ذلك لا يمكن ترك تاريخ الالتحاق فارغًا.</p>
+<h3>إذا كان خطأً وصححته الموارد البشرية</h3>
+<ul>
+<li><strong>في أول سنة إجازات للموظف:</strong> يُعاد حساب كل شيء بالتاريخ الصحيح.</li>
+<li><strong>بعد ذلك:</strong> تبقى السنوات المنتهية والسنة الحالية كما هي. وتصبح السنة القادمة أطول أو أقصر حتى تصل إلى الذكرى الجديدة.</li>
+</ul>
+<p>مثلًا: تنتهي سنة إجازات سارة في 30 سبتمبر 2027، وصححت الموارد البشرية تاريخ الالتحاق من 1 أكتوبر إلى 1 ديسمبر. تمتد سنة الإجازات التالية من 1 أكتوبر 2027 إلى 30 نوفمبر 2028. وبعدها يتجدد الرصيد في 1 ديسمبر من كل سنة.</p>
+<h3>الالتحاق في 29 فبراير</h3>
+<p>في السنوات التي ليس فيها 29 فبراير، تبدأ سنة الإجازات في 28 فبراير.</p>
+
+<h2 id="ar-cases">حالات خاصة</h2>
+<h3>اسم سنة الإجازات</h3>
+<p>تُسمى كل سنة إجازات باسم سنة الشركة التي تبدأ في أقرب موعد إليها. فسنة الإجازات التي تبدأ في 1 أكتوبر 2027 اسمها <strong>2028</strong> في شركة تبدأ سنتها في يناير، لأنها أقرب إلى يناير 2028. وفي التقرير السنوي لعام 2028، يغطي الرصيد المتبقي لهذا الموظف الفترة من أكتوبر 2027 إلى سبتمبر 2028.</p>
+<h3>صرف قيمة الأيام غير المستخدمة</h3>
+<p>إذا كان العميل يصرف قيمة الأيام غير المستخدمة، فسيُصرف لكل موظف قرب ذكرى التحاقه. يتحدد الموعد بشهر الرواتب الذي يقع فيه آخر يوم من سنة إجازاته، مع أي تأخير في إعدادات العميل. على الإدارة المالية أن تتوقع هذه المدفوعات على مدار السنة.</p>
+<h3>إجازة تمتد بين سنتي إجازات</h3>
+<p>يُخصم الطلب كله من سنة الإجازات التي يقع فيها <strong>أول يوم</strong> منه. الإجازات القادمة الموافق عليها تبقى كذلك، حتى لو أصبحت تُحسب في سنة إجازات أخرى.</p>
+<h3>أنواع إجازات غير موجودة في الملف الجديد</h3>
+<p>الطلبات القادمة لنوع إجازة غير موجود في الملف الجديد <strong>تُحذف</strong>. يعرض النظام عددها لكل موظف، ولا يحفظ شيئًا حتى يؤكد العميل.</p>
+<h3>موظف يعود إلى العمل</h3>
+<p>إذا عاد موظف وحصل على ملف له بداية مختلفة لسنة الإجازات، تُغلق سنته القديمة في اليوم السابق لعودته. وتبدأ الجديدة في تاريخ عودته وتستمر حتى ذكرى التحاقه القادمة.</p>
+<h3>تغييرات الشركة أو الرواتب</h3>
+<p>تغيير أول شهر في السنة أو يوم الرواتب أو مجموعة الرواتب لا يحرّك ذكرى التحاق أي موظف.</p>
+<h3>الرجوع إلى السنة المالية</h3>
+<p>ممكن بدءًا من سنة الإجازات القادمة، مع سنة انتقالية واحدة أيضًا. مثلًا: موظف على 1 أكتوبر يعود إلى سنة تبدأ في يناير، فتكون له سنة واحدة طولها 15 شهرًا، من 1 أكتوبر 2026 إلى 31 ديسمبر 2027.</p>
+
+<h2 id="ar-questions">أسئلة يطرحها العملاء</h2>
+<details><summary>هل يمكننا استخدامه الآن؟</summary><p>ليس بعد. يمكنكم اليوم اختيار السنة المالية أو يوم محدد من الشهر. وسنخبركم عندما تتاح ذكرى الالتحاق.</p></details>
+<details><summary>هل يمكن أن يستخدمه بعض موظفينا فقط؟</summary><p>نعم، عندما يصبح متاحًا. الاختيار خاص بالملف، فيمكنكم إنشاء ملف منفصل لهؤلاء الموظفين.</p></details>
+<details><summary>هل يمكن أن تتبع الإجازة السنوية ذكرى الالتحاق والإجازة المرضية السنة المالية؟</summary><p>لا. اختيار واحد يسري على كل أنواع الإجازات في الملف.</p></details>
+<details><summary>هل سيغيّر الرواتب عندنا؟</summary><p>لا. تبقى المرتبات ومواعيد الرواتب والعمل الإضافي كما هي. إذا كنتم تصرفون قيمة الأيام غير المستخدمة، فستتوزع هذه المدفوعات على مدار السنة.</p></details>
+<details><summary>لماذا لدى زميلي أيام أكثر مني هذه السنة؟</summary><p>في سنة التغيير، يتناسب رصيد كل شخص مع طول سنته الانتقالية. من كانت سنته 14 شهرًا يحصل على إجازات 14 شهرًا، ومن كانت سنته 9 أشهر يحصل على إجازات 9 أشهر. وبعدها يعود الجميع إلى العدد السنوي المعتاد.</p></details>
+<details><summary>هل يمكننا استخدام ذكرى العقد أو نهاية فترة الاختبار؟</summary><p>لا. يُستخدم تاريخ الالتحاق فقط.</p></details>
+<details><summary>هل يمكن أن نبدأ في منتصف هذه السنة؟</summary><p>لا. يبدأ من سنة الإجازات القادمة، حتى تبقى أرصدة هذه السنة كما هي.</p></details>
+
+<h2 id="ar-checklist">قائمة مراجعة للعميل</h2>
+<p>إذا كان العميل ينتظر هذا الخيار، يمكنه الاستعداد من الآن:</p>
+<ul class="check">
+<li>كل موظف له تاريخ التحاق، والتاريخ صحيح.</li>
+<li>يعرف من سيستخدمه: كل الموظفين أم بعضهم فقط.</li>
+<li>قرر بين «حسب الأشهر» و«حسب الأيام» للسنة الانتقالية.</li>
+<li>راجع عدة موظفين حقيقيين: واحدًا التحق في أول السنة، وواحدًا في منتصفها، وواحدًا في آخرها.</li>
+<li>الإدارة المالية تعرف أن مدفوعات الأيام غير المستخدمة ستتوزع على مدار السنة.</li>
+<li>لدى الموارد البشرية رسالة قصيرة جاهزة للموظفين عن السنة الانتقالية.</li>
+</ul>
+<footer>كُتب في 29 ديسمبر 2026، قبل إطلاق هذا الخيار، ويصف طريقة بنائه الحالية.</footer>
+</main>
+<script>
+// Dates are kept in UTC so the reader's time zone never shifts a day.
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const make = (y, m, d) => new Date(Date.UTC(y, m, Math.min(d, new Date(Date.UTC(y, m + 1, 0)).getUTCDate())));
+const parts = d => [d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()];
+const addDays = (d, n) => new Date(d.getTime() + n * 86400000);
+const addMonths = (d, n) => { const [y, m, day] = parts(d); return make(y + Math.floor((m + n) / 12), (m + n + 1200) % 12, day); };
+const daysIn = (from, to) => Math.round((to - from) / 86400000) + 1;
+const show = d => `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+const round = n => String(Math.round(n * 100) / 100);
+// A day after the 15th belongs to the month before.
+const yearStart = (year, month, day) => { const d = make(year, month, 1); const [y, m] = parts(day > 15 ? addMonths(d, -1) : d); return make(y, m, day); };
+const monthIndex = d => { const [y, m, day] = parts(d); return y * 12 + m + (day > 15 ? 1 : 0); };
+const byDays = (from, to) => daysIn(from, to) / daysIn(addMonths(addDays(to, 1), -12), to);
+
+function specificDaySwitch(month, payrollDay, newDay, year) {
+  const from = yearStart(year - 1, month, payrollDay), next = yearStart(year, month, newDay);
+  return { from, to: addDays(next, -1), next, nextTo: addDays(yearStart(year + 1, month, newDay), -1),
+    change: Math.round((next - yearStart(year, month, payrollDay)) / 86400000) };
+}
+
+function anniversarySwitch(joining, month, payrollDay, year) {
+  const [, jm, jd] = parts(joining), from = yearStart(year, month, payrollDay);
+  const on = y => make(y, jm, jd);
+  const around = [year - 1, year, year + 1, year + 2].map(on);
+  const onStart = around.some(d => +d === +from);
+  const limit = addMonths(yearStart(year + 1, month, payrollDay), -6);
+  const next = around.find(d => d > from && (onStart || d > limit));
+  return { from, to: addDays(next, -1), next, nextTo: addDays(on(next.getUTCFullYear() + 1), -1), months: monthIndex(next) - monthIndex(from) };
+}
+
+const MONTHS_AR = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const showAr = d => `${d.getUTCDate()} ${MONTHS_AR[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+// Arabic counts: 1 and 2 have their own words, 3 to 10 take the plural, 11 and up the singular.
+const countAr = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : `${n} ${n <= 10 ? few : many}`;
+const DAYS = Array.from({ length: 28 }, (_, i) => [i + 1, i + 1]);
+const fill = (select, options, selected) => options.forEach(([value, text]) => select.add(new Option(text, value, false, value === selected)));
+
+function startCalculators(texts, defaults, calculate) {
+  document.querySelectorAll(".calc").forEach(form => {
+    const isArabic = form.closest("main").lang === "ar", output = form.querySelector("output");
+    fill(form.elements.month, (isArabic ? MONTHS_AR : MONTHS).map((name, i) => [i, name]), 0);
+    Object.entries(defaults).forEach(([name, day]) => fill(form.elements[name], DAYS, day));
+    const update = () => { output.innerHTML = calculate(form.elements, texts[isArabic ? "ar" : "en"]); };
+    form.addEventListener("input", update);
+    update();
+  });
+}
+
+function showLanguage(lang) {
+  document.querySelectorAll("main").forEach(main => { main.hidden = main.lang !== lang; });
+  document.querySelectorAll(".lang button").forEach(button => button.setAttribute("aria-pressed", button.dataset.lang === lang));
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = document.querySelector(`main[lang=${lang}] h1`).textContent;
+}
+// A link ending in ?lang=ar opens in Arabic. The last choice is remembered where the browser allows it.
+let saved = null;
+try { saved = localStorage.getItem("guide-lang"); } catch {}
+const asked = new URLSearchParams(location.search).get("lang") || saved;
+showLanguage(asked === "ar" ? "ar" : "en");
+document.querySelectorAll(".lang button").forEach(button => button.addEventListener("click", () => {
+  showLanguage(button.dataset.lang);
+  try { localStorage.setItem("guide-lang", button.dataset.lang); } catch {}
+  scrollTo(0, 0);
+}));
+
+const TEXTS = {
+  en: {
+    badYear: "Enter a year from 2027 to 2040.",
+    noDate: "Enter the joining date.",
+    late: "This employee joins after that leave year starts. See “New employees” below.",
+    result: (r, months, days, normal) => `<p><strong>Connecting year: ${show(r.from)} to ${show(r.to)}</strong>, counted as ${r.months} months.</p>
+<p>Balance for it: <strong>${months}</strong> by months, <strong>${days}</strong> by days.</p>
+<p>After that, a normal year from ${show(r.next)} to ${show(r.nextTo)}, with ${normal} days.</p>`,
+  },
+  ar: {
+    badYear: "أدخل سنة من 2027 إلى 2040.",
+    noDate: "أدخل تاريخ الالتحاق.",
+    late: "يلتحق هذا الموظف بعد بداية سنة الإجازات هذه. راجع «الموظفون الجدد» بالأسفل.",
+    result: (r, months, days, normal) => `<p><strong>السنة الانتقالية: من ${showAr(r.from)} إلى ${showAr(r.to)}</strong>، وتُحسب ${countAr(r.months, "شهرًا واحدًا", "شهرين", "أشهر", "شهرًا")}.</p>
+<p>الرصيد فيها: <strong>${months}</strong> حسب الأشهر، و<strong>${days}</strong> حسب الأيام.</p>
+<p>بعدها سنة عادية من ${showAr(r.next)} إلى ${showAr(r.nextTo)}، والرصيد السنوي (بالأيام): ${normal}.</p>`,
+  },
+};
+startCalculators(TEXTS, { payday: 1 }, (fields, text) => {
+  const year = +fields.year.value, amount = +fields.amount.value, joining = new Date(fields.joining.value + "T00:00:00Z");
+  if (isNaN(joining)) return text.noDate;
+  if (!(year >= 2027 && year <= 2040)) return text.badYear;
+  const r = anniversarySwitch(joining, +fields.month.value, +fields.payday.value, year);
+  if (joining >= r.from) return text.late;
+  return text.result(r, round(amount * r.months / 12), round(amount * byDays(r.from, r.to)), round(amount));
+});
+</script>
+</body>
+</html>

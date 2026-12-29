@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leave year on a specific day: guide for account managers</title>
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#1d2a26;--soft:#5b6963;--line:#dbe1dc;--main:#0f6b57;--mainbg:#e2f0eb;--warm:#a85a12;--warmbg:#fbeedd;--red:#a3322b;--redbg:#fae7e5;--pay:#8b97a3}
+@media(prefers-color-scheme:dark){:root{--bg:#131917;--card:#1b2320;--ink:#e6ece9;--soft:#a2b0aa;--line:#33403b;--main:#63c7ac;--mainbg:#1c3a32;--warm:#e6a765;--warmbg:#3a2a18;--red:#ef9a92;--redbg:#3d2220;--pay:#6f7c88}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+main[hidden]{display:none}
+main{max-width:860px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:2.1rem;line-height:1.2;margin:0 0 12px}
+h2{font-size:1.4rem;line-height:1.3;margin:52px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:1.08rem;margin:26px 0 6px}
+p{margin:0 0 14px}
+.lead{font-size:1.15rem;color:var(--soft)}
+.kicker{color:var(--main);font-weight:600;margin:0 0 6px}
+nav{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:26px 0}
+nav ol{margin:6px 0 0;padding-inline-start:22px;columns:2;column-gap:32px}
+a{color:var(--main)}
+.box{border-radius:10px;padding:14px 18px;margin:18px 0;background:var(--mainbg)}
+.box.warm{background:var(--warmbg)}.box.stop{background:var(--redbg)}
+.box p:last-child,.card p:last-child{margin-bottom:0}
+.box strong:first-child{color:var(--main)}.box.warm strong:first-child{color:var(--warm)}.box.stop strong:first-child{color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+.card h3{margin-top:0}.card ul{margin:0;padding-inline-start:20px}
+li{margin-bottom:6px}
+.scroll{overflow-x:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:.95rem}
+th,td{text-align:start;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{background:var(--mainbg);font-weight:600}
+.time{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:18px 0}
+.time .name{font-size:.9rem;font-weight:600;margin:12px 0 4px}.time .name:first-child{margin-top:0}
+.bars{display:flex;gap:3px}
+.bars div{border-radius:6px;padding:8px 10px;font-size:.84rem;line-height:1.35;color:#fff;background:#0f6b57;min-width:0}
+.bars .odd{background:#a85a12}.bars .pay{background:#5d6975}
+.time .note{font-size:.9rem;color:var(--soft);margin:14px 0 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0 0}
+.calc{background:var(--card);border:2px solid var(--main);border-radius:12px;padding:20px;margin:18px 0}
+.calc .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.calc label{display:block;font-size:.92rem;font-weight:600}
+.calc select,.calc input{display:block;width:100%;margin-top:5px;padding:9px 10px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px}
+.calc output{display:block;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.steps{padding-inline-start:24px}.steps li{margin-bottom:10px}
+.check{list-style:none;padding:0}.check li{padding-inline-start:30px;position:relative}
+.check li:before{content:"";position:absolute;inset-inline-start:2px;top:6px;width:14px;height:14px;border:2px solid var(--main);border-radius:3px}
+footer{margin-top:50px;color:var(--soft);font-size:.9rem}
+@media(max-width:640px){.two{grid-template-columns:1fr}nav ol{columns:1}h1{font-size:1.7rem}.bars div{padding:7px;font-size:.76rem}}
+@media print{body{background:#fff;font-size:12pt}.calc,nav,.lang{display:none}h2,details,.card,.time{break-inside:avoid}.bars div{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+.lang{max-width:860px;margin:0 auto;padding:18px 20px 0;display:flex;gap:6px;justify-content:flex-end}
+.lang button{font:inherit;font-size:.92rem;padding:6px 14px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--mainbg);border-color:var(--main);font-weight:600}
+[lang=ar]{line-height:1.8}
+</style>
+</head>
+<body>
+<div class="lang" role="group" aria-label="Language / اللغة"><button type="button" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang="ar" lang="ar" aria-pressed="false">العربية</button></div>
+<main lang="en">
+<p class="kicker">Guide for account managers</p>
+<h1>Leave year on a specific day</h1>
+<p class="lead">A client can now start their leave year on a day they choose, even if payroll starts on a different day. For example, payroll runs from the 26th while leave balances renew on 1 January.</p>
+
+<nav aria-label="Contents"><strong>In this guide</strong>
+<ol>
+<li><a href="#idea">The idea</a></li>
+<li><a href="#who">Which clients need it</a></li>
+<li><a href="#dates">How the start date is decided</a></li>
+<li><a href="#changes">What changes and what doesn't</a></li>
+<li><a href="#move">Moving a client to it</a></li>
+<li><a href="#balance">What happens to the balance</a></li>
+<li><a href="#calc">Check your client's dates</a></li>
+<li><a href="#screen">Steps on the screen</a></li>
+<li><a href="#cases">Special situations</a></li>
+<li><a href="#questions">Questions clients ask</a></li>
+<li><a href="#messages">Messages they may see</a></li>
+<li><a href="#checklist">Checklist before saving</a></li>
+</ol></nav>
+
+<h2 id="idea">The idea</h2>
+<p>The <strong>leave year</strong> is the 12 months an employee's leave balance belongs to. When it starts, the new balance is added. When it ends, unused days are carried over, paid or removed, depending on the client's settings.</p>
+<p>Before, the leave year always followed the payroll year. Now each leave and break profile has a setting called <strong>Leave year starts on</strong>, with two choices:</p>
+<div class="two">
+<div class="card"><h3>Fiscal year</h3><p>The leave year follows payroll. This is how it always worked, and it stays the choice for every profile nobody changes.</p></div>
+<div class="card"><h3>Specific day</h3><p>The leave year starts on the day the client picks, from 1 to 28. Payroll stays where it is.</p></div>
+</div>
+<p>The choice covers <strong>all leave types and the permission balance</strong> in that profile. A client can't have annual leave on one calendar and sick leave on another in the same profile.</p>
+
+<h2 id="who">Which clients need it</h2>
+<p>Suggest it when you hear something like this:</p>
+<ul>
+<li>"Our payroll closes on the 25th, but our leave policy runs from 1 January to 31 December."</li>
+<li>"Why did employees get their new balance on 26 December?"</li>
+<li>"We want the monthly leave balance on the 1st, not on the payroll day."</li>
+</ul>
+<div class="box warm"><p><strong>It isn't the right answer if</strong> the client wants the leave year to start in a completely different month from their company year, such as a January company that wants leave to start in April. They choose only the day. The month comes from their company settings.</p></div>
+
+<h2 id="dates">How the start date is decided</h2>
+<p>This is the part clients misunderstand most. Two rules decide the date:</p>
+<ol>
+<li><strong>The client picks the day. The month comes from the company setting "First month of the year".</strong></li>
+<li><strong>Days 1 to 15 fall in that month. Days 16 to 28 fall in the month before.</strong> Payroll works the same way: a January payroll that starts on the 26th really starts on 26 December.</li>
+</ol>
+<div class="scroll"><table>
+<tr><th>First month of the year</th><th>Day chosen</th><th>Leave year 2028 starts on</th></tr>
+<tr><td>January</td><td>1</td><td>1 January 2028</td></tr>
+<tr><td>January</td><td>15</td><td>15 January 2028</td></tr>
+<tr><td>January</td><td>20</td><td><strong>20 December 2027</strong></td></tr>
+<tr><td>April</td><td>1</td><td>1 April 2028</td></tr>
+<tr><td>April</td><td>26</td><td><strong>26 March 2028</strong></td></tr>
+</table></div>
+<p>Days 29, 30 and 31 aren't offered because some months don't have them.</p>
+
+<h2 id="changes">What changes and what doesn't</h2>
+<div class="two">
+<div class="card"><h3>Follows the leave year</h3><ul>
+<li>The yearly balance</li>
+<li>The monthly balance and monthly permissions, which are added on the chosen day each month</li>
+<li>Carrying over, paying or removing unused days</li>
+<li>When carried-over days expire</li>
+<li>Penalties that are taken from the leave balance</li>
+<li>Balance history and the remaining balance in the yearly report</li>
+</ul></div>
+<div class="card"><h3>Stays on payroll</h3><ul>
+<li>Salaries and payroll dates</li>
+<li>Overtime</li>
+<li>Grace minutes</li>
+<li>Limits on the number of requests</li>
+<li>Counting repeated violations</li>
+</ul></div>
+</div>
+
+<h2 id="move">Moving a client to it</h2>
+<p><strong>The change starts from the next leave year.</strong> A leave year that has already started can't be switched from the screen.</p>
+<p>To connect the old calendar to the new one, the current leave year becomes a little longer or shorter. It ends the day before the new one starts, so no day is lost or counted twice.</p>
+<div class="time" role="img" aria-label="Leave year 2027 runs from 26 December 2026 to 31 December 2027. Leave year 2028 runs from 1 January to 31 December 2028. Payroll keeps starting on 26 December.">
+<div class="name">Leave</div>
+<div class="bars"><div class="odd" style="flex:371">Leave year 2027<br>26 Dec 2026 to 31 Dec 2027</div><div style="flex:366">Leave year 2028<br>1 Jan to 31 Dec 2028</div></div>
+<div class="name">Payroll</div>
+<div class="bars"><div class="pay" style="flex:365">Payroll year 2027<br>26 Dec 2026 to 25 Dec 2027</div><div class="pay" style="flex:366">Payroll year 2028<br>26 Dec 2027 to 25 Dec 2028</div></div>
+<p class="note">Payroll starts on the 26th. The client chose day 1, from leave year 2028. Leave year 2027 is 6 days longer. Payroll doesn't move.</p>
+</div>
+<div class="box warm"><p><strong>Tell the client this in advance:</strong> in this example nothing is added on 26 December 2027. The new yearly balance, monthly balance and permissions arrive on 1 January 2028. Employees used to the 26th will ask about it.</p></div>
+<div class="box stop"><p><strong>Watch the deadline.</strong> For a company on day 26, leave year 2028 starts on 26 December 2027, not on 1 January. The change must be saved by 25 December. From the 26th, the system says that year has already started.</p></div>
+
+<h2 id="balance">What happens to the balance</h2>
+<p>When you change the start on an existing profile, a question appears: <strong>Prorate the changed leave year</strong>. It decides what the longer or shorter year does to the yearly balance.</p>
+<div class="scroll"><table>
+<tr><th>Choice</th><th>What it does</th><th>24 days a year, year is 6 days longer</th></tr>
+<tr><td><strong>By months</strong> (already selected)</td><td>Only whole months count. A specific day moves the year by less than a month, so the yearly balance stays the same.</td><td>24 days</td></tr>
+<tr><td><strong>By days</strong></td><td>Every added or missing day counts, so the yearly balance goes up or down slightly.</td><td>24.39 days</td></tr>
+</table></div>
+<p>Most clients will want <strong>By months</strong> because the numbers stay round. This affects only the year that changes length. After that, every leave year is a normal 12 months.</p>
+<p>Monthly balances don't grow or shrink in the longer or shorter year. Its last month is just a few days longer or shorter.</p>
+<div class="box"><p><strong>Good to know:</strong> the question appears only when editing an existing profile. If the client creates a new profile and moves employees to it, the system uses By months. A client who wants By days should edit their existing profile instead.</p></div>
+
+<h2 id="calc">Check your client's dates</h2>
+<p>For a client on "Fiscal year" today who wants to move to a specific day. The first two answers are in the company settings.</p>
+<form class="calc" onsubmit="return false">
+<div class="fields">
+<label>First month of the year<select name="month"></select></label>
+<label>Month start day (payroll)<select name="payday"></select></label>
+<label>New day for the leave year<select name="day"></select></label>
+<label>First leave year on the new day<input name="year" type="number" min="2027" max="2040" value="2028"></label>
+<label>Yearly balance in days<input name="amount" type="number" min="0" max="365" step="0.5" value="24"></label>
+</div>
+<output aria-live="polite"></output>
+</form>
+<p>If employees are in a payroll group with its own start day, use the group's day as the month start day.</p>
+
+<h2 id="screen">Steps on the screen</h2>
+<h3>Change an existing profile</h3>
+<p>Use this when everyone on the profile should move.</p>
+<ol class="steps">
+<li>Open the leave and break profile for editing.</li>
+<li>Under <strong>Leave year starts on</strong>, choose <strong>Specific day</strong>, then pick the <strong>Day of the month</strong>.</li>
+<li>Under <strong>Prorate the changed leave year</strong>, keep <strong>By months</strong> or choose <strong>By days</strong>.</li>
+<li>Save. When asked "Adjust employee balance starting from", choose <strong>Next Year</strong>.</li>
+<li>If <strong>Please confirm these changes</strong> appears, read the list with the client before confirming.</li>
+</ol>
+<h3>Move only some employees</h3>
+<p>Create a new profile with <strong>Specific day</strong>, then assign it to those employees, one by one or with the bulk action. In the <strong>year</strong> field, choose their next leave year.</p>
+<h3>The confirmation list</h3>
+<p>Nothing is saved until the client confirms. For each employee it can show:</p>
+<ul>
+<li><strong>Moved:</strong> requests that will count in a different leave year. They stay approved.</li>
+<li><strong>Deleted:</strong> requests for a leave type that isn't in the new profile. <strong>These are really removed</strong>, so stop and check them with the client.</li>
+<li><strong>A negative balance:</strong> the employee will have used more than the balance they are left with.</li>
+</ul>
+
+<h2 id="cases">Special situations</h2>
+<h3>Paying unused days</h3>
+<p>If the client pays for unused days, the payment date follows the last day of the leave year. This can move it to another payroll month. Take a company that pays from the 26th to the 25th: a leave year ending on 25 December is paid in December payroll, but one ending on 31 December falls in <strong>January payroll</strong>. If the client's settings delay the payment by some days, those are added on top.</p>
+<h3>New employees</h3>
+<p>Adding a new employee works as before. HR still enters or confirms the opening balance. The suggested balance is based on the new leave year dates.</p>
+<h3>Leave that crosses two leave years</h3>
+<p>The whole request is taken from the leave year of its <strong>first day</strong>.</p>
+<h3>An employee who comes back</h3>
+<p>If a returning employee gets a profile with a different leave year start, their old leave year closes the day before they return. The new one starts on their return date.</p>
+<h3>The company changes its first month of the year</h3>
+<p>The specific day moves with it, because the month comes from that setting.</p>
+<h3>The payroll group or payroll day changes</h3>
+<p>The leave year doesn't move. The two are now separate.</p>
+<h3>Changing the day again, or going back</h3>
+<p>Both are possible, with the same rule: the change starts from the next leave year. Finished years keep their dates and balances.</p>
+
+<h2 id="questions">Questions clients ask</h2>
+<details><summary>Will this change our payroll?</summary><p>No. Salaries, payroll dates and overtime stay the same. Only the leave calendar moves. The one thing to check is which payroll month includes the payment for unused days, if you pay for them.</p></details>
+<details><summary>Can we start it today, in the middle of the year?</summary><p>Not from the screen. It starts with the next leave year, so this year's balances aren't rewritten.</p></details>
+<details><summary>Will employees lose days?</summary><p>With By months, the yearly balance stays the same. With By days, it goes down slightly if the current year becomes shorter, and up slightly if it becomes longer.</p></details>
+<details><summary>Can we choose the month too?</summary><p>No, only the day. The month comes from your company's first month of the year. Days 16 to 28 start in the month before it.</p></details>
+<details><summary>We chose 20. Why does the leave year start in December?</summary><p>Days after the 15th belong to the month before, the same as payroll. A January year on day 20 starts on 20 December.</p></details>
+<details><summary>Can different teams have different days?</summary><p>Yes. Create a profile for each day and assign each team to its own profile.</p></details>
+<details><summary>What happens to leave that is already approved?</summary><p>It stays approved. Some requests may count in a different leave year. The exception is a request for a leave type that isn't in the new profile: that one is deleted. The system lists these before saving.</p></details>
+<details><summary>We don't want any change. Do we need to do anything?</summary><p>No. Every profile stays on Fiscal year until someone changes it.</p></details>
+
+<h2 id="messages">Messages they may see</h2>
+<div class="scroll"><table>
+<tr><th>Message</th><th>What it means</th><th>What to do</th></tr>
+<tr><td>"A different leave year start can only be used from the next leave year."</td><td>They tried to change a leave year that has already started.</td><td>Choose Next Year, or a later year when assigning.</td></tr>
+<tr><td>"Choose a day between 1 and 28"</td><td>Specific day is selected without a day.</td><td>Pick the day.</td></tr>
+<tr><td>"Please confirm these changes"</td><td>Some employees have requests or balances that will be affected.</td><td>Review the names. Pay special attention to deleted requests.</td></tr>
+<tr><td>"A reactivation is scheduled for these employees..."</td><td>An employee has a return date in the future.</td><td>Make the change from the next leave year for that employee.</td></tr>
+</table></div>
+
+<h2 id="checklist">Checklist before saving</h2>
+<ul class="check">
+<li>The client knows the exact start date, including the month.</li>
+<li>You checked when their next leave year starts, and there is still time.</li>
+<li>They chose By months or By days and saw the effect on the balance.</li>
+<li>They know the new balance arrives on the new day, not on the old one.</li>
+<li>If they pay for unused days, they know which payroll month will include it.</li>
+<li>They know which employees will move: everyone on the profile, or only some.</li>
+<li>They reviewed the confirmation list, especially deleted requests.</li>
+</ul>
+<footer>Written 29 December 2026. It describes how the system works on that date.</footer>
+</main>
+<main lang="ar" dir="rtl" hidden>
+<p class="kicker">دليل مديري الحسابات</p>
+<h1>بدء سنة الإجازات في يوم محدد</h1>
+<p class="lead">يمكن للعميل الآن أن يبدأ سنة الإجازات في يوم يختاره، حتى لو كانت الرواتب تبدأ في يوم آخر. مثلًا: تبدأ الرواتب يوم 26، بينما يتجدد رصيد الإجازات في 1 يناير.</p>
+
+<nav aria-label="المحتويات"><strong>في هذا الدليل</strong>
+<ol>
+<li><a href="#ar-idea">الفكرة</a></li>
+<li><a href="#ar-who">من يحتاج إليها من العملاء</a></li>
+<li><a href="#ar-dates">كيف يتحدد تاريخ البداية</a></li>
+<li><a href="#ar-changes">ما الذي يتغير وما الذي لا يتغير</a></li>
+<li><a href="#ar-move">نقل العميل إلى يوم محدد</a></li>
+<li><a href="#ar-balance">ماذا يحدث للرصيد</a></li>
+<li><a href="#ar-calc">احسب تواريخ عميلك</a></li>
+<li><a href="#ar-screen">الخطوات على الشاشة</a></li>
+<li><a href="#ar-cases">حالات خاصة</a></li>
+<li><a href="#ar-questions">أسئلة يطرحها العملاء</a></li>
+<li><a href="#ar-messages">رسائل قد تظهر لهم</a></li>
+<li><a href="#ar-checklist">قائمة مراجعة قبل الحفظ</a></li>
+</ol></nav>
+
+<h2 id="ar-idea">الفكرة</h2>
+<p><strong>سنة الإجازات</strong> هي الاثنا عشر شهرًا التي ينتمي إليها رصيد إجازات الموظف. عندما تبدأ، يُضاف الرصيد الجديد. وعندما تنتهي، تُرحَّل الأيام غير المستخدمة أو تُصرف قيمتها أو تُلغى، حسب إعدادات العميل.</p>
+<p>في السابق كانت سنة الإجازات تتبع سنة الرواتب دائمًا. الآن يوجد في كل ملف إجازات واستراحات إعداد اسمه <strong>تبدأ سنة الإجازات في</strong>، وفيه خياران:</p>
+<div class="two">
+<div class="card"><h3>السنة المالية</h3><p>تتبع سنة الإجازات الرواتب. هذا هو النظام المعتاد، ويبقى كما هو في كل ملف لم يغيّره أحد.</p></div>
+<div class="card"><h3>يوم محدد</h3><p>تبدأ سنة الإجازات في اليوم الذي يختاره العميل، من 1 إلى 28. وتبقى الرواتب في موعدها.</p></div>
+</div>
+<p>يسري الاختيار على <strong>كل أنواع الإجازات ورصيد الأذونات</strong> في الملف. لا يمكن أن تتبع الإجازة السنوية تقويمًا والإجازة المرضية تقويمًا آخر في الملف نفسه.</p>
+
+<h2 id="ar-who">من يحتاج إليها من العملاء</h2>
+<p>اقترحها عندما تسمع كلامًا مثل:</p>
+<ul>
+<li>«الرواتب عندنا تُقفل يوم 25، لكن سياسة الإجازات من 1 يناير إلى 31 ديسمبر.»</li>
+<li>«لماذا حصل الموظفون على رصيدهم الجديد يوم 26 ديسمبر؟»</li>
+<li>«نريد إضافة رصيد الإجازات الشهري يوم 1، وليس يوم بداية الرواتب.»</li>
+</ul>
+<div class="box warm"><p><strong>ليست الحل المناسب إذا</strong> أراد العميل أن تبدأ سنة الإجازات في شهر مختلف تمامًا عن سنة الشركة، مثل شركة تبدأ سنتها في يناير وتريد أن تبدأ الإجازات في أبريل. العميل يختار اليوم فقط، أما الشهر فيأتي من إعدادات الشركة.</p></div>
+
+<h2 id="ar-dates">كيف يتحدد تاريخ البداية</h2>
+<p>هذا أكثر جزء يُساء فهمه. قاعدتان تحددان التاريخ:</p>
+<ol>
+<li><strong>العميل يختار اليوم. أما الشهر فيأتي من إعداد الشركة «أول شهر في السنة».</strong></li>
+<li><strong>الأيام من 1 إلى 15 تقع في هذا الشهر. والأيام من 16 إلى 28 تقع في الشهر السابق له.</strong> الرواتب تعمل بالطريقة نفسها: رواتب يناير التي تبدأ يوم 26 تبدأ فعليًا في 26 ديسمبر.</li>
+</ol>
+<div class="scroll"><table>
+<tr><th>أول شهر في السنة</th><th>اليوم المختار</th><th>تبدأ سنة إجازات 2028 في</th></tr>
+<tr><td>يناير</td><td>1</td><td>1 يناير 2028</td></tr>
+<tr><td>يناير</td><td>15</td><td>15 يناير 2028</td></tr>
+<tr><td>يناير</td><td>20</td><td><strong>20 ديسمبر 2027</strong></td></tr>
+<tr><td>أبريل</td><td>1</td><td>1 أبريل 2028</td></tr>
+<tr><td>أبريل</td><td>26</td><td><strong>26 مارس 2028</strong></td></tr>
+</table></div>
+<p>الأيام 29 و30 و31 غير متاحة لأنها غير موجودة في كل الشهور.</p>
+
+<h2 id="ar-changes">ما الذي يتغير وما الذي لا يتغير</h2>
+<div class="two">
+<div class="card"><h3>يتبع سنة الإجازات</h3><ul>
+<li>الرصيد السنوي</li>
+<li>الرصيد الشهري والأذونات الشهرية، وتُضاف في اليوم المختار من كل شهر</li>
+<li>ترحيل الأيام غير المستخدمة أو صرف قيمتها أو إلغاؤها</li>
+<li>موعد انتهاء الأيام المرحّلة</li>
+<li>الجزاءات التي تُخصم من رصيد الإجازات</li>
+<li>سجل الرصيد، والرصيد المتبقي في التقرير السنوي</li>
+</ul></div>
+<div class="card"><h3>يبقى مع الرواتب</h3><ul>
+<li>المرتبات ومواعيد الرواتب</li>
+<li>العمل الإضافي</li>
+<li>دقائق السماح</li>
+<li>الحد الأقصى لعدد الطلبات</li>
+<li>عدّ المخالفات المتكررة</li>
+</ul></div>
+</div>
+
+<h2 id="ar-move">نقل العميل إلى يوم محدد</h2>
+<p><strong>يبدأ التغيير من سنة الإجازات القادمة.</strong> لا يمكن من الشاشة تغيير سنة إجازات بدأت بالفعل.</p>
+<p>لربط التقويم القديم بالجديد، تصبح سنة الإجازات الحالية أطول أو أقصر قليلًا. تنتهي في اليوم السابق لبداية السنة الجديدة، فلا يضيع أي يوم ولا يُحسب مرتين.</p>
+<div class="time" role="img" aria-label="سنة إجازات 2027 من 26 ديسمبر 2026 إلى 31 ديسمبر 2027. سنة إجازات 2028 من 1 يناير إلى 31 ديسمبر 2028. تبقى بداية الرواتب في 26 ديسمبر.">
+<div class="name">الإجازات</div>
+<div class="bars"><div class="odd" style="flex:371">سنة إجازات 2027<br>26 ديسمبر 2026 إلى 31 ديسمبر 2027</div><div style="flex:366">سنة إجازات 2028<br>1 يناير إلى 31 ديسمبر 2028</div></div>
+<div class="name">الرواتب</div>
+<div class="bars"><div class="pay" style="flex:365">سنة رواتب 2027<br>26 ديسمبر 2026 إلى 25 ديسمبر 2027</div><div class="pay" style="flex:366">سنة رواتب 2028<br>26 ديسمبر 2027 إلى 25 ديسمبر 2028</div></div>
+<p class="note">الرواتب تبدأ يوم 26. اختار العميل يوم 1، بدءًا من سنة إجازات 2028. سنة إجازات 2027 أطول بستة أيام، والرواتب لا تتحرك.</p>
+</div>
+<div class="box warm"><p><strong>أخبر العميل بهذا مسبقًا:</strong> في هذا المثال لا يُضاف أي رصيد يوم 26 ديسمبر 2027. الرصيد السنوي والرصيد الشهري والأذونات الجديدة تُضاف كلها في 1 يناير 2028. الموظفون المعتادون على يوم 26 سيسألون عن ذلك.</p></div>
+<div class="box stop"><p><strong>انتبه للموعد النهائي.</strong> في شركة تبدأ يوم 26، تبدأ سنة إجازات 2028 في 26 ديسمبر 2027 وليس في 1 يناير. يجب حفظ التغيير حتى 25 ديسمبر كحد أقصى. بدءًا من يوم 26 يعتبر النظام أن السنة قد بدأت.</p></div>
+
+<h2 id="ar-balance">ماذا يحدث للرصيد</h2>
+<p>عند تغيير البداية في ملف موجود، يظهر سؤال: <strong>احتساب الرصيد بالتناسب لسنة الإجازات المتغيرة</strong>. هذا السؤال يحدد أثر السنة الأطول أو الأقصر على الرصيد السنوي.</p>
+<div class="scroll"><table>
+<tr><th>الاختيار</th><th>ماذا يفعل</th><th>24 يومًا في السنة، والسنة أطول بستة أيام</th></tr>
+<tr><td><strong>حسب الأشهر</strong> (المحدد مسبقًا)</td><td>تُحسب الأشهر الكاملة فقط. اليوم المحدد يحرّك السنة أقل من شهر، فيبقى الرصيد السنوي كما هو.</td><td>24 يومًا</td></tr>
+<tr><td><strong>حسب الأيام</strong></td><td>يُحسب كل يوم زائد أو ناقص، فيزيد الرصيد السنوي أو ينقص قليلًا.</td><td>24.39 يومًا</td></tr>
+</table></div>
+<p>معظم العملاء سيفضلون <strong>حسب الأشهر</strong> لأن الأرقام تبقى بلا كسور. يؤثر هذا فقط على السنة التي يتغير طولها. بعدها تعود كل سنة إجازات إلى 12 شهرًا.</p>
+<p>الرصيد الشهري لا يزيد ولا ينقص في السنة الأطول أو الأقصر. الشهر الأخير منها فقط يكون أطول أو أقصر ببضعة أيام.</p>
+<div class="box"><p><strong>معلومة مفيدة:</strong> يظهر هذا السؤال فقط عند تعديل ملف موجود. إذا أنشأ العميل ملفًا جديدًا ونقل الموظفين إليه، يستخدم النظام «حسب الأشهر». العميل الذي يريد «حسب الأيام» عليه أن يعدّل ملفه الحالي بدلًا من ذلك.</p></div>
+
+<h2 id="ar-calc">احسب تواريخ عميلك</h2>
+<p>لعميل يستخدم «السنة المالية» اليوم ويريد الانتقال إلى يوم محدد. أول إجابتين موجودتان في إعدادات الشركة.</p>
+<form class="calc" onsubmit="return false">
+<div class="fields">
+<label>أول شهر في السنة<select name="month"></select></label>
+<label>يوم بداية الشهر (الرواتب)<select name="payday"></select></label>
+<label>اليوم الجديد لسنة الإجازات<select name="day"></select></label>
+<label>أول سنة إجازات على اليوم الجديد<input name="year" type="number" min="2027" max="2040" value="2028"></label>
+<label>الرصيد السنوي بالأيام<input name="amount" type="number" min="0" max="365" step="0.5" value="24"></label>
+</div>
+<output aria-live="polite"></output>
+</form>
+<p>إذا كان الموظفون في مجموعة رواتب لها يوم بداية خاص، فاستخدم يوم المجموعة في خانة يوم بداية الشهر.</p>
+
+<h2 id="ar-screen">الخطوات على الشاشة</h2>
+<h3>تعديل ملف موجود</h3>
+<p>استخدم هذه الطريقة عندما يجب نقل كل الموظفين الموجودين على الملف.</p>
+<ol class="steps">
+<li>افتح ملف الإجازات والاستراحات للتعديل.</li>
+<li>تحت <strong>تبدأ سنة الإجازات في</strong> اختر <strong>يوم محدد</strong>، ثم اختر <strong>يوم الشهر</strong>.</li>
+<li>تحت <strong>احتساب الرصيد بالتناسب لسنة الإجازات المتغيرة</strong> اترك <strong>حسب الأشهر</strong> أو اختر <strong>حسب الأيام</strong>.</li>
+<li>احفظ. عندما يظهر «تعديل رصيد الموظف بدءاً من»، اختر <strong>السنة القادمة</strong>.</li>
+<li>إذا ظهرت رسالة <strong>يرجى تأكيد هذه التغييرات</strong>، فراجع القائمة مع العميل قبل التأكيد.</li>
+</ol>
+<h3>نقل بعض الموظفين فقط</h3>
+<p>أنشئ ملفًا جديدًا واختر فيه <strong>يوم محدد</strong>، ثم عيّنه لهؤلاء الموظفين واحدًا واحدًا أو من <strong>إجراءات بالجملة</strong>. في خانة <strong>سنة</strong> اختر سنة إجازاتهم القادمة.</p>
+<h3>قائمة التأكيد</h3>
+<p>لا يُحفظ شيء حتى يؤكد العميل. قد تعرض القائمة لكل موظف:</p>
+<ul>
+<li><strong>منقول:</strong> طلبات ستُحسب في سنة إجازات أخرى. تبقى موافقًا عليها.</li>
+<li><strong>محذوف:</strong> طلبات لنوع إجازة غير موجود في الملف الجديد. <strong>هذه الطلبات تُحذف فعلًا</strong>، فتوقف وراجعها مع العميل.</li>
+<li><strong>رصيد بالسالب:</strong> سيكون الموظف قد استخدم أكثر من الرصيد المتبقي له.</li>
+</ul>
+
+<h2 id="ar-cases">حالات خاصة</h2>
+<h3>صرف قيمة الأيام غير المستخدمة</h3>
+<p>إذا كان العميل يصرف قيمة الأيام غير المستخدمة، فإن موعد الصرف يتبع آخر يوم في سنة الإجازات. قد ينقله ذلك إلى شهر رواتب آخر. مثلًا في شركة رواتبها من 26 إلى 25: سنة الإجازات التي تنتهي في 25 ديسمبر تُصرف مع رواتب ديسمبر، أما التي تنتهي في 31 ديسمبر فتقع في <strong>رواتب يناير</strong>. وإذا كانت إعدادات العميل تؤخر الصرف عدة أيام، فإنها تُضاف إلى ذلك.</p>
+<h3>الموظفون الجدد</h3>
+<p>إضافة موظف جديد تتم كما كانت. تُدخل الموارد البشرية الرصيد الافتتاحي أو تؤكده، والرصيد المقترح محسوب على تواريخ سنة الإجازات الجديدة.</p>
+<h3>إجازة تمتد بين سنتي إجازات</h3>
+<p>يُخصم الطلب كله من سنة الإجازات التي يقع فيها <strong>أول يوم</strong> منه.</p>
+<h3>موظف يعود إلى العمل</h3>
+<p>إذا عاد موظف وحصل على ملف له بداية مختلفة لسنة الإجازات، تُغلق سنته القديمة في اليوم السابق لعودته، وتبدأ الجديدة في تاريخ عودته.</p>
+<h3>تغيير أول شهر في سنة الشركة</h3>
+<p>يتحرك اليوم المحدد معه، لأن الشهر يأتي من هذا الإعداد.</p>
+<h3>تغيير مجموعة الرواتب أو يوم الرواتب</h3>
+<p>لا تتحرك سنة الإجازات. أصبح كل منهما مستقلًا عن الآخر.</p>
+<h3>تغيير اليوم مرة أخرى أو الرجوع</h3>
+<p>كلاهما ممكن، وبالقاعدة نفسها: يبدأ التغيير من سنة الإجازات القادمة. السنوات المنتهية تحتفظ بتواريخها وأرصدتها.</p>
+
+<h2 id="ar-questions">أسئلة يطرحها العملاء</h2>
+<details><summary>هل سيغيّر هذا الرواتب عندنا؟</summary><p>لا. تبقى المرتبات ومواعيد الرواتب والعمل الإضافي كما هي. تقويم الإجازات فقط هو الذي يتحرك. إذا كنتم تصرفون قيمة الأيام غير المستخدمة، فراجعوا فقط في أي شهر رواتب ستُصرف.</p></details>
+<details><summary>هل يمكن أن نبدأ اليوم في منتصف السنة؟</summary><p>ليس من الشاشة. يبدأ التغيير مع سنة الإجازات القادمة، حتى لا تُعاد كتابة أرصدة هذه السنة.</p></details>
+<details><summary>هل سيخسر الموظفون أيامًا؟</summary><p>مع «حسب الأشهر» يبقى الرصيد السنوي كما هو. ومع «حسب الأيام» ينقص قليلًا إذا أصبحت السنة الحالية أقصر، ويزيد قليلًا إذا أصبحت أطول.</p></details>
+<details><summary>هل يمكننا اختيار الشهر أيضًا؟</summary><p>لا، اليوم فقط. الشهر يأتي من أول شهر في سنة شركتكم. والأيام من 16 إلى 28 تبدأ في الشهر السابق له.</p></details>
+<details><summary>اخترنا يوم 20، فلماذا تبدأ سنة الإجازات في ديسمبر؟</summary><p>الأيام بعد 15 تنتمي إلى الشهر السابق، مثل الرواتب تمامًا. سنة يناير على يوم 20 تبدأ في 20 ديسمبر.</p></details>
+<details><summary>هل يمكن أن يكون لكل فريق يوم مختلف؟</summary><p>نعم. أنشئوا ملفًا لكل يوم، ثم عيّنوا لكل فريق الملف الخاص به.</p></details>
+<details><summary>ماذا يحدث للإجازات الموافق عليها؟</summary><p>تبقى موافقًا عليها، وقد يُحسب بعضها في سنة إجازات أخرى. الاستثناء هو طلب لنوع إجازة غير موجود في الملف الجديد، فهذا يُحذف. يعرض النظام هذه الطلبات قبل الحفظ.</p></details>
+<details><summary>لا نريد أي تغيير. هل علينا فعل شيء؟</summary><p>لا. كل ملف يبقى على السنة المالية حتى يغيّره أحد.</p></details>
+
+<h2 id="ar-messages">رسائل قد تظهر لهم</h2>
+<div class="scroll"><table>
+<tr><th>الرسالة</th><th>معناها</th><th>ماذا تفعل</th></tr>
+<tr><td>«لا يمكن استخدام بداية مختلفة للسنة الخاصة بالإجازة إلا من السنة التالية.»</td><td>حاولوا تغيير سنة إجازات بدأت بالفعل.</td><td>اختر السنة القادمة، أو سنة لاحقة عند تعيين الملف.</td></tr>
+<tr><td>«اختر يومًا بين 1 و28»</td><td>تم اختيار «يوم محدد» دون تحديد اليوم.</td><td>اختر اليوم.</td></tr>
+<tr><td>«يرجى تأكيد هذه التغييرات»</td><td>يوجد موظفون ستتأثر طلباتهم أو أرصدتهم.</td><td>راجع الأسماء، وانتبه خصوصًا للطلبات المحذوفة.</td></tr>
+<tr><td>«توجد إعادة تفعيل مجدولة لهؤلاء الموظفين...»</td><td>يوجد موظف له تاريخ عودة في المستقبل.</td><td>نفّذ التغيير لهذا الموظف من سنة الإجازات القادمة.</td></tr>
+</table></div>
+
+<h2 id="ar-checklist">قائمة مراجعة قبل الحفظ</h2>
+<ul class="check">
+<li>العميل يعرف تاريخ البداية بالضبط، بما في ذلك الشهر.</li>
+<li>راجعت موعد بداية سنة الإجازات القادمة، وما زال هناك وقت.</li>
+<li>اختار «حسب الأشهر» أو «حسب الأيام» ورأى الأثر على الرصيد.</li>
+<li>يعرف أن الرصيد الجديد يُضاف في اليوم الجديد وليس القديم.</li>
+<li>إذا كان يصرف قيمة الأيام غير المستخدمة، فهو يعرف في أي شهر رواتب ستُصرف.</li>
+<li>يعرف من سيُنقل: كل الموظفين على الملف أم بعضهم فقط.</li>
+<li>راجع قائمة التأكيد، وخصوصًا الطلبات المحذوفة.</li>
+</ul>
+<footer>كُتب في 29 ديسمبر 2026، ويصف طريقة عمل النظام في هذا التاريخ.</footer>
+</main>
+<script>
+// Dates are kept in UTC so the reader's time zone never shifts a day.
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const make = (y, m, d) => new Date(Date.UTC(y, m, Math.min(d, new Date(Date.UTC(y, m + 1, 0)).getUTCDate())));
+const parts = d => [d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()];
+const addDays = (d, n) => new Date(d.getTime() + n * 86400000);
+const addMonths = (d, n) => { const [y, m, day] = parts(d); return make(y + Math.floor((m + n) / 12), (m + n + 1200) % 12, day); };
+const daysIn = (from, to) => Math.round((to - from) / 86400000) + 1;
+const show = d => `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+const round = n => String(Math.round(n * 100) / 100);
+// A day after the 15th belongs to the month before.
+const yearStart = (year, month, day) => { const d = make(year, month, 1); const [y, m] = parts(day > 15 ? addMonths(d, -1) : d); return make(y, m, day); };
+const monthIndex = d => { const [y, m, day] = parts(d); return y * 12 + m + (day > 15 ? 1 : 0); };
+const byDays = (from, to) => daysIn(from, to) / daysIn(addMonths(addDays(to, 1), -12), to);
+
+function specificDaySwitch(month, payrollDay, newDay, year) {
+  const from = yearStart(year - 1, month, payrollDay), next = yearStart(year, month, newDay);
+  return { from, to: addDays(next, -1), next, nextTo: addDays(yearStart(year + 1, month, newDay), -1),
+    change: Math.round((next - yearStart(year, month, payrollDay)) / 86400000) };
+}
+
+function anniversarySwitch(joining, month, payrollDay, year) {
+  const [, jm, jd] = parts(joining), from = yearStart(year, month, payrollDay);
+  const on = y => make(y, jm, jd);
+  const around = [year - 1, year, year + 1, year + 2].map(on);
+  const onStart = around.some(d => +d === +from);
+  const limit = addMonths(yearStart(year + 1, month, payrollDay), -6);
+  const next = around.find(d => d > from && (onStart || d > limit));
+  return { from, to: addDays(next, -1), next, nextTo: addDays(on(next.getUTCFullYear() + 1), -1), months: monthIndex(next) - monthIndex(from) };
+}
+
+const MONTHS_AR = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const showAr = d => `${d.getUTCDate()} ${MONTHS_AR[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+// Arabic counts: 1 and 2 have their own words, 3 to 10 take the plural, 11 and up the singular.
+const countAr = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : `${n} ${n <= 10 ? few : many}`;
+const DAYS = Array.from({ length: 28 }, (_, i) => [i + 1, i + 1]);
+const fill = (select, options, selected) => options.forEach(([value, text]) => select.add(new Option(text, value, false, value === selected)));
+
+function startCalculators(texts, defaults, calculate) {
+  document.querySelectorAll(".calc").forEach(form => {
+    const isArabic = form.closest("main").lang === "ar", output = form.querySelector("output");
+    fill(form.elements.month, (isArabic ? MONTHS_AR : MONTHS).map((name, i) => [i, name]), 0);
+    Object.entries(defaults).forEach(([name, day]) => fill(form.elements[name], DAYS, day));
+    const update = () => { output.innerHTML = calculate(form.elements, texts[isArabic ? "ar" : "en"]); };
+    form.addEventListener("input", update);
+    update();
+  });
+}
+
+function showLanguage(lang) {
+  document.querySelectorAll("main").forEach(main => { main.hidden = main.lang !== lang; });
+  document.querySelectorAll(".lang button").forEach(button => button.setAttribute("aria-pressed", button.dataset.lang === lang));
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = document.querySelector(`main[lang=${lang}] h1`).textContent;
+}
+// A link ending in ?lang=ar opens in Arabic. The last choice is remembered where the browser allows it.
+let saved = null;
+try { saved = localStorage.getItem("guide-lang"); } catch {}
+const asked = new URLSearchParams(location.search).get("lang") || saved;
+showLanguage(asked === "ar" ? "ar" : "en");
+document.querySelectorAll(".lang button").forEach(button => button.addEventListener("click", () => {
+  showLanguage(button.dataset.lang);
+  try { localStorage.setItem("guide-lang", button.dataset.lang); } catch {}
+  scrollTo(0, 0);
+}));
+
+const TEXTS = {
+  en: {
+    badYear: "Enter a year from 2027 to 2040.",
+    same: "Leave would start on the same day as payroll, so the dates stay as they are.",
+    result: (year, r, size, months, days, deadline) => `<p><strong>Leave year ${year} starts on ${show(r.next)}</strong> and ends on ${show(r.nextTo)}.</p>
+<p>Leave year ${year - 1} runs from ${show(r.from)} to ${show(r.to)}. It is ${size} day${size === 1 ? "" : "s"} ${r.change > 0 ? "longer" : "shorter"} than usual.</p>
+<p>Yearly balance for ${year - 1}: <strong>${months}</strong> by months, <strong>${days}</strong> by days.</p>
+<p>Save the change before ${show(deadline)}.</p>`,
+  },
+  ar: {
+    badYear: "أدخل سنة من 2027 إلى 2040.",
+    same: "ستبدأ الإجازات في يوم بداية الرواتب نفسه، فتبقى التواريخ كما هي.",
+    result: (year, r, size, months, days, deadline) => `<p><strong>تبدأ سنة إجازات ${year} في ${showAr(r.next)}</strong> وتنتهي في ${showAr(r.nextTo)}.</p>
+<p>تمتد سنة إجازات ${year - 1} من ${showAr(r.from)} إلى ${showAr(r.to)}. وهي ${r.change > 0 ? "أطول" : "أقصر"} من المعتاد بمقدار ${countAr(size, "يوم واحد", "يومين", "أيام", "يومًا")}.</p>
+<p>الرصيد السنوي لسنة ${year - 1}: <strong>${months}</strong> حسب الأشهر، و<strong>${days}</strong> حسب الأيام.</p>
+<p>احفظ التغيير قبل ${showAr(deadline)}.</p>`,
+  },
+};
+startCalculators(TEXTS, { payday: 26, day: 1 }, (fields, text) => {
+  const year = +fields.year.value, amount = +fields.amount.value, month = +fields.month.value, payday = +fields.payday.value, day = +fields.day.value;
+  if (!(year >= 2027 && year <= 2040)) return text.badYear;
+  if (payday === day) return text.same;
+  const r = specificDaySwitch(month, payday, day, year);
+  return text.result(year, r, Math.abs(r.change), round(amount), round(amount * byDays(r.from, r.to)), new Date(Math.min(r.next, yearStart(year, month, payday))));
+});
+</script>
+</body>
+</html>
