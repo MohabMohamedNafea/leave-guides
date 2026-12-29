@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changing a leave profile from any date: for confirmation</title>
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#1d2a26;--soft:#5b6963;--line:#dbe1dc;--main:#0f6b57;--mainbg:#e2f0eb;--warm:#a85a12;--warmbg:#fbeedd;--red:#a3322b;--redbg:#fae7e5;--pay:#8b97a3}
+@media(prefers-color-scheme:dark){:root{--bg:#131917;--card:#1b2320;--ink:#e6ece9;--soft:#a2b0aa;--line:#33403b;--main:#63c7ac;--mainbg:#1c3a32;--warm:#e6a765;--warmbg:#3a2a18;--red:#ef9a92;--redbg:#3d2220;--pay:#6f7c88}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+main[hidden]{display:none}
+main{max-width:860px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:2.1rem;line-height:1.2;margin:0 0 12px}
+h2{font-size:1.4rem;line-height:1.3;margin:52px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:1.08rem;margin:26px 0 6px}
+p{margin:0 0 14px}
+.lead{font-size:1.15rem;color:var(--soft)}
+.kicker{color:var(--main);font-weight:600;margin:0 0 6px}
+nav{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:26px 0}
+nav ol{margin:6px 0 0;padding-inline-start:22px;columns:2;column-gap:32px}
+a{color:var(--main)}
+.box{border-radius:10px;padding:14px 18px;margin:18px 0;background:var(--mainbg)}
+.box.warm{background:var(--warmbg)}.box.stop{background:var(--redbg)}
+.box p:last-child,.card p:last-child{margin-bottom:0}
+.box strong:first-child{color:var(--main)}.box.warm strong:first-child{color:var(--warm)}.box.stop strong:first-child{color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+.card h3{margin-top:0}.card ul{margin:0;padding-inline-start:20px}
+li{margin-bottom:6px}
+.scroll{overflow-x:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:.95rem}
+th,td{text-align:start;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{background:var(--mainbg);font-weight:600}
+.time{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:18px 0}
+.time .name{font-size:.9rem;font-weight:600;margin:12px 0 4px}.time .name:first-child{margin-top:0}
+.bars{display:flex;gap:3px}
+.bars div{border-radius:6px;padding:8px 10px;font-size:.84rem;line-height:1.35;color:#fff;background:#0f6b57;min-width:0}
+.bars .odd{background:#a85a12}.bars .pay{background:#5d6975}
+.time .note{font-size:.9rem;color:var(--soft);margin:14px 0 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0 0}
+.calc{background:var(--card);border:2px solid var(--main);border-radius:12px;padding:20px;margin:18px 0}
+.calc .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.calc label{display:block;font-size:.92rem;font-weight:600}
+.calc select,.calc input{display:block;width:100%;margin-top:5px;padding:9px 10px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px}
+.calc output{display:block;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.steps{padding-inline-start:24px}.steps li{margin-bottom:10px}
+.check{list-style:none;padding:0}.check li{padding-inline-start:30px;position:relative}
+.check li:before{content:"";position:absolute;inset-inline-start:2px;top:6px;width:14px;height:14px;border:2px solid var(--main);border-radius:3px}
+footer{margin-top:50px;color:var(--soft);font-size:.9rem}
+@media(max-width:640px){.two{grid-template-columns:1fr}nav ol{columns:1}h1{font-size:1.7rem}.bars div{padding:7px;font-size:.76rem}}
+@media print{body{background:#fff;font-size:12pt}.calc,nav,.lang{display:none}h2,details,.card,.time{break-inside:avoid}.bars div{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+.lang{max-width:860px;margin:0 auto;padding:18px 20px 0;display:flex;gap:6px;justify-content:flex-end}
+.lang button{font:inherit;font-size:.92rem;padding:6px 14px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--mainbg);border-color:var(--main);font-weight:600}
+[lang=ar]{line-height:1.8}
+.q{background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--main);border-radius:10px;padding:16px 20px;margin:16px 0}
+.q h3{margin:0 0 8px}.q p{margin-bottom:10px}.q .ours{background:var(--mainbg);border-radius:7px;padding:9px 13px;margin:0}
+.num{font-size:1.5rem;font-weight:700;color:var(--main);display:block;line-height:1.3}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.three .card p{margin:0}
+@media(max-width:640px){.three{grid-template-columns:1fr}}
+@media print{.q{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="lang" role="group" aria-label="Language / اللغة"><button type="button" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang="ar" lang="ar" aria-pressed="false">العربية</button></div>
+<main lang="en">
+<p class="kicker">For your confirmation</p>
+<h1>Changing an employee's leave profile from any date</h1>
+<p class="lead">Today HR picks a year when they change an employee's leave and break profile. We want HR to pick a day instead. This page shows what would happen, with examples, and ends with 7 questions for you.</p>
+<div class="box warm"><p><strong>Nothing is built yet.</strong> Your answers decide how it will work.</p></div>
+
+<h2>The idea</h2>
+<div class="two">
+<div class="card"><h3>Today</h3><p>HR picks 2026. The new profile covers all of 2026, even if HR makes the change in May.</p></div>
+<div class="card"><h3>After the change</h3><p>HR picks 15 May 2026. The old profile covers the days until 14 May. The new one starts on 15 May.</p></div>
+</div>
+<p>From that day, everything follows the new profile: breaks, working hours, permissions, leave types and leave balance. It works the same way when HR changes one employee, many employees together, or the profile itself.</p>
+<p>In the examples below, the company's year starts on 1 January and employees get 21 days of annual leave, unless we say otherwise.</p>
+
+<h2>What happens to the balance</h2>
+<p>Omar gets 21 days a year and has used 10. On 15 May, HR moves Omar to a profile with 30 days. Before saving, HR sees three numbers and picks one of the two options:</p>
+<div class="three">
+<div class="card"><h3>Now</h3><p><span class="num">11 days left</span>21 for the year, 10 used</p></div>
+<div class="card"><h3>With ratio</h3><p><span class="num">16.7 days left</span>26.7 for the year: part from the old profile, part from the new one</p></div>
+<div class="card"><h3>Without ratio</h3><p><span class="num">20 days left</span>30 for the year: the new profile counts for the whole year</p></div>
+</div>
+<ul>
+<li><strong>Many employees together:</strong> HR sees these numbers for each employee, then picks one option per leave type for all of them.</li>
+<li><strong>Not enough days left:</strong> if someone has already used more than their new balance, HR gets a warning and can still continue.</li>
+<li><strong>Monthly leave and permissions:</strong> the same two options. If permissions go from 8 to 10 hours a month on 15 May, May gets 9.1 hours with ratio, or 10 without.</li>
+</ul>
+
+<h2>Moving to the joining anniversary</h2>
+<p>Some companies want each employee's leave year to start on the date they joined. When an employee moves to this, <strong>their current leave year becomes longer</strong> until it reaches the right anniversary.</p>
+<p>Mona joined on 1 April 2020. HR makes the change on 1 March 2026:</p>
+<div class="time" role="img" aria-label="Leave year 2026 runs from 1 January 2026 to 31 March 2027, 15 months. Leave year 2027 starts on 1 April 2027.">
+<div class="name">Mona, joined 1 April</div>
+<div class="bars"><div class="odd" style="flex:15">Leave year 2026<br>1 Jan 2026 to 31 Mar 2027, 15 months</div><div style="flex:12">Leave year 2027<br>From 1 Apr 2027, 12 months</div></div>
+<p class="note">The new profile's rules start on 1 March 2026. The year doesn't stop at 1 April 2026, because that anniversary is also in 2026 and Mona would have two leave years called 2026.</p>
+</div>
+<p>How much longer depends on the joining date:</p>
+<div class="scroll"><table>
+<tr><th>Joined on</th><th>Leave year 2026 ends</th><th>Length</th><th>Days with ratio</th><th>Days without ratio</th></tr>
+<tr><td>1 April</td><td>31 March 2027</td><td>15 months</td><td>26.18</td><td>21</td></tr>
+<tr><td>1 July</td><td>30 June 2027</td><td>18 months</td><td>31.41</td><td>21</td></tr>
+<tr><td>1 October</td><td>30 September 2027</td><td>21 months</td><td>36.71</td><td>21</td></tr>
+<tr><td>31 December</td><td>30 December 2027</td><td>24 months</td><td>41.94</td><td>21</td></tr>
+</table></div>
+
+<h2>Good to know</h2>
+<ul>
+<li><strong>Unused days</strong> are carried over or paid when the leave year ends. For Mona that moves from 31 December 2026 to 31 March 2027.</li>
+<li><strong>Leave already approved</strong> stays approved. If Mona has leave in February 2027, it is taken from the 2026 balance.</li>
+<li><strong>A leave type that isn't in the new profile:</strong> requests from the change day onwards are deleted, but only after HR sees a warning and confirms. Earlier requests stay.</li>
+<li><strong>A later change that is already saved</strong> stays, and HR sees it before saving. HR can edit or delete a change until the day before it starts.</li>
+<li><strong>New and returning employees</strong> get their profile from their first day or their return day, as today.</li>
+<li><strong>The yearly report</strong> can cover different periods for different employees, because each has their own leave year.</li>
+<li><strong>The earlier plan for the anniversary changes.</strong> It let the current year finish, then added a connecting year of 6 to 18 months. The guide for account managers describes that plan, so it should wait for your answers.</li>
+</ul>
+
+<h2>Your answers</h2>
+<p>Please reply with the question number and yes or no. Add a note where you want something different.</p>
+<div class="q"><h3>1. Should HR be able to pick only today or a later day?</h3>
+<p>This means no days in the past. If someone has had the wrong profile since January, HR can still correct this year's balance with "without ratio". Breaks, hours and attendance of past days stay as they were.</p>
+<p class="ours"><strong>We suggest:</strong> yes.</p></div>
+<div class="q"><h3>2. In Mona's example, should the first anniversary leave year start on 1 April 2027?</h3>
+<p>Not on 1 April 2026. Leave year 2026 continues until 31 March 2027.</p>
+<p class="ours"><strong>We suggest:</strong> yes.</p></div>
+<div class="q"><h3>3. Can a leave year be as long as 24 months?</h3>
+<p>This happens to people who joined late in the year. Their unused days are not carried over or paid for up to two years.</p>
+<p class="ours"><strong>We suggest:</strong> no, 18 months at most. Someone who joined on 1 October would then finish leave year 2026 on 30 September 2026. If that day has passed, it finishes on 31 December 2026.</p></div>
+<div class="q"><h3>4. When an employee goes back to the company's year, can their leave year become shorter?</h3>
+<p>For example, Mona goes back on 1 June 2026, during a leave year that started on 1 April. It would end on 31 December 2026, after 9 months, and 21 days would become 15.82 with ratio.</p>
+<p class="ours"><strong>We suggest:</strong> yes. If 1 January has already passed, the current leave year ends as planned and the next one is the short one.</p></div>
+<div class="q"><h3>5. For many employees together, is one option for everyone enough?</h3>
+<p>HR would pick with or without ratio once per leave type. For an exception, HR changes that employee separately.</p>
+<p class="ours"><strong>We suggest:</strong> yes.</p></div>
+<div class="q"><h3>6. If a leave year changes length and nobody is there to choose, should we use the ratio?</h3>
+<p>For example, when HR corrects a wrong joining date.</p>
+<p class="ours"><strong>We suggest:</strong> yes.</p></div>
+<div class="q"><h3>7. Is everything else on this page what you want?</h3>
+<p>If not, tell us which part to change.</p></div>
+<footer>Written 29 December 2026. This is a proposal, not a description of how the system works today.</footer>
+</main>
+<main lang="ar" dir="rtl" hidden>
+<p class="kicker">للتأكيد من جانبك</p>
+<h1>تغيير ملف إجازات الموظف من أي تاريخ</h1>
+<p class="lead">اليوم تختار الموارد البشرية سنة عند تغيير ملف الإجازات والاستراحات للموظف. نريد أن تختار يومًا بدلًا من ذلك. توضح هذه الصفحة ما سيحدث بالأمثلة، وتنتهي بسبعة أسئلة لك.</p>
+<div class="box warm"><p><strong>لم يُنفَّذ أي شيء بعد.</strong> إجاباتك هي التي تحدد طريقة العمل.</p></div>
+
+<h2>الفكرة</h2>
+<div class="two">
+<div class="card"><h3>اليوم</h3><p>تختار الموارد البشرية سنة 2026، فيسري الملف الجديد على سنة 2026 كلها، حتى لو تم التغيير في مايو.</p></div>
+<div class="card"><h3>بعد التغيير</h3><p>تختار الموارد البشرية 15 مايو 2026. يسري الملف القديم حتى 14 مايو، ويبدأ الملف الجديد في 15 مايو.</p></div>
+</div>
+<p>من ذلك اليوم يتبع كل شيء الملف الجديد: الاستراحات وساعات العمل والأذونات وأنواع الإجازات ورصيدها. والطريقة واحدة سواء غيّرت الموارد البشرية ملف موظف واحد أو عدة موظفين معًا أو عدّلت الملف نفسه.</p>
+<p>في الأمثلة التالية تبدأ سنة الشركة في 1 يناير، ويحصل الموظف على 21 يومًا من الإجازة السنوية، ما لم نذكر غير ذلك.</p>
+
+<h2>ماذا يحدث للرصيد</h2>
+<p>يحصل عمر على 21 يومًا في السنة واستخدم منها 10. في 15 مايو تنقله الموارد البشرية إلى ملف فيه 30 يومًا. قبل الحفظ ترى الموارد البشرية ثلاثة أرقام، وتختار أحد الخيارين:</p>
+<div class="three">
+<div class="card"><h3>الآن</h3><p><span class="num">المتبقي 11 يومًا</span>21 يومًا للسنة، استُخدم منها 10</p></div>
+<div class="card"><h3>بالنسبة</h3><p><span class="num">المتبقي 16.7 يومًا</span>26.7 يومًا للسنة: جزء من الملف القديم وجزء من الجديد</p></div>
+<div class="card"><h3>بدون نسبة</h3><p><span class="num">المتبقي 20 يومًا</span>30 يومًا للسنة: يُحسب الملف الجديد للسنة كلها</p></div>
+</div>
+<ul>
+<li><strong>عدة موظفين معًا:</strong> ترى الموارد البشرية هذه الأرقام لكل موظف، ثم تختار خيارًا واحدًا لكل نوع إجازة يسري عليهم جميعًا.</li>
+<li><strong>الرصيد لا يكفي:</strong> إذا استخدم الموظف أكثر من رصيده الجديد، يظهر تحذير للموارد البشرية ويمكنها المتابعة.</li>
+<li><strong>الإجازات الشهرية والأذونات:</strong> الخياران نفسهما. إذا زادت الأذونات من 8 إلى 10 ساعات في الشهر يوم 15 مايو، يكون رصيد مايو 9.1 ساعة بالنسبة، أو 10 ساعات بدونها.</li>
+</ul>
+
+<h2>الانتقال إلى ذكرى الالتحاق</h2>
+<p>تريد بعض الشركات أن تبدأ سنة إجازات كل موظف في تاريخ التحاقه. عند نقل الموظف إلى هذا الخيار، <strong>تصبح سنة إجازاته الحالية أطول</strong> حتى تصل إلى الذكرى المناسبة.</p>
+<p>التحقت منى في 1 أبريل 2020، وأجرت الموارد البشرية التغيير في 1 مارس 2026:</p>
+<div class="time" role="img" aria-label="سنة إجازات 2026 من 1 يناير 2026 إلى 31 مارس 2027، 15 شهرًا. تبدأ سنة إجازات 2027 في 1 أبريل 2027.">
+<div class="name">منى، الالتحاق في 1 أبريل</div>
+<div class="bars"><div class="odd" style="flex:15">سنة إجازات 2026<br>من 1 يناير 2026 إلى 31 مارس 2027، 15 شهرًا</div><div style="flex:12">سنة إجازات 2027<br>من 1 أبريل 2027، 12 شهرًا</div></div>
+<p class="note">تبدأ قواعد الملف الجديد في 1 مارس 2026. ولا تتوقف السنة عند 1 أبريل 2026، لأن هذه الذكرى تقع أيضًا في 2026، فتصبح لدى منى سنتا إجازات باسم 2026.</p>
+</div>
+<p>تختلف مدة الزيادة حسب تاريخ الالتحاق:</p>
+<div class="scroll"><table>
+<tr><th>تاريخ الالتحاق</th><th>نهاية سنة إجازات 2026</th><th>المدة</th><th>الأيام بالنسبة</th><th>الأيام بدون نسبة</th></tr>
+<tr><td>1 أبريل</td><td>31 مارس 2027</td><td>15 شهرًا</td><td>26.18</td><td>21</td></tr>
+<tr><td>1 يوليو</td><td>30 يونيو 2027</td><td>18 شهرًا</td><td>31.41</td><td>21</td></tr>
+<tr><td>1 أكتوبر</td><td>30 سبتمبر 2027</td><td>21 شهرًا</td><td>36.71</td><td>21</td></tr>
+<tr><td>31 ديسمبر</td><td>30 ديسمبر 2027</td><td>24 شهرًا</td><td>41.94</td><td>21</td></tr>
+</table></div>
+
+<h2>من المهم أن تعرف</h2>
+<ul>
+<li><strong>الأيام غير المستخدمة</strong> تُرحَّل أو تُصرف قيمتها عند نهاية سنة الإجازات. في مثال منى ينتقل ذلك من 31 ديسمبر 2026 إلى 31 مارس 2027.</li>
+<li><strong>الإجازات الموافق عليها</strong> تبقى كما هي. إذا كانت لدى منى إجازة في فبراير 2027، تُخصم من رصيد 2026.</li>
+<li><strong>نوع إجازة غير موجود في الملف الجديد:</strong> تُحذف طلباته من يوم التغيير فصاعدًا، ولكن بعد أن يظهر تحذير للموارد البشرية وتؤكد. وتبقى الطلبات الأقدم.</li>
+<li><strong>التغيير اللاحق المحفوظ من قبل</strong> يبقى، وتراه الموارد البشرية قبل الحفظ. ويمكنها تعديل أي تغيير أو حذفه حتى اليوم السابق لبدايته.</li>
+<li><strong>الموظفون الجدد والعائدون</strong> يبدأ ملفهم من أول يوم عمل أو من يوم العودة، كما هو اليوم.</li>
+<li><strong>التقرير السنوي</strong> قد يغطي فترات مختلفة من موظف إلى آخر، لأن لكل موظف سنة إجازات خاصة به.</li>
+<li><strong>تتغير الخطة السابقة لذكرى الالتحاق.</strong> كانت السنة الحالية تنتهي في موعدها، ثم تأتي سنة رابطة من 6 إلى 18 شهرًا. ودليل مديري الحسابات يشرح تلك الخطة، لذلك يجب أن ينتظر إجاباتك.</li>
+</ul>
+
+<h2>إجاباتك</h2>
+<p>نرجو الرد برقم السؤال مع نعم أو لا، وإضافة ملاحظة إذا أردت شيئًا مختلفًا.</p>
+<div class="q"><h3>1. هل تختار الموارد البشرية اليوم الحالي أو يومًا لاحقًا فقط؟</h3>
+<p>أي لا يمكن اختيار يوم في الماضي. إذا كان ملف الموظف خطأ منذ يناير، يمكن للموارد البشرية تصحيح رصيد هذه السنة بخيار «بدون نسبة». أما استراحات الأيام الماضية وساعاتها وحضورها فتبقى كما كانت.</p>
+<p class="ours"><strong>نقترح:</strong> نعم.</p></div>
+<div class="q"><h3>2. في مثال منى، هل تبدأ أول سنة إجازات على ذكرى الالتحاق في 1 أبريل 2027؟</h3>
+<p>وليس في 1 أبريل 2026. تستمر سنة إجازات 2026 حتى 31 مارس 2027.</p>
+<p class="ours"><strong>نقترح:</strong> نعم.</p></div>
+<div class="q"><h3>3. هل يمكن أن تصل سنة الإجازات إلى 24 شهرًا؟</h3>
+<p>يحدث هذا لمن التحقوا في أواخر السنة. ولن تُرحَّل أيامهم غير المستخدمة أو تُصرف قيمتها لمدة قد تصل إلى سنتين.</p>
+<p class="ours"><strong>نقترح:</strong> لا، بحد أقصى 18 شهرًا. عندها تنتهي سنة إجازات 2026 لمن التحق في 1 أكتوبر يوم 30 سبتمبر 2026. وإذا مر هذا اليوم، تنتهي في 31 ديسمبر 2026.</p></div>
+<div class="q"><h3>4. عند عودة الموظف إلى سنة الشركة، هل يمكن أن تصبح سنة إجازاته أقصر؟</h3>
+<p>مثلًا تعود منى في 1 يونيو 2026 خلال سنة إجازات بدأت في 1 أبريل. تنتهي هذه السنة في 31 ديسمبر 2026 بعد 9 أشهر، وتصبح الأيام 15.82 بدلًا من 21 عند الحساب بالنسبة.</p>
+<p class="ours"><strong>نقترح:</strong> نعم. وإذا مر 1 يناير، تنتهي سنة الإجازات الحالية في موعدها وتكون السنة التالية هي القصيرة.</p></div>
+<div class="q"><h3>5. عند تغيير عدة موظفين معًا، هل يكفي خيار واحد للجميع؟</h3>
+<p>تختار الموارد البشرية بالنسبة أو بدونها مرة واحدة لكل نوع إجازة. وإذا كان هناك استثناء، تغيّر ملف ذلك الموظف وحده.</p>
+<p class="ours"><strong>نقترح:</strong> نعم.</p></div>
+<div class="q"><h3>6. إذا تغيرت مدة سنة الإجازات دون أن يختار أحد، هل نحسب بالنسبة؟</h3>
+<p>مثلًا عندما تصحح الموارد البشرية تاريخ التحاق خطأ.</p>
+<p class="ours"><strong>نقترح:</strong> نعم.</p></div>
+<div class="q"><h3>7. هل كل ما عدا ذلك في هذه الصفحة هو ما تريده؟</h3>
+<p>إذا لم يكن كذلك، أخبرنا بالجزء الذي تريد تغييره.</p></div>
+<footer>كُتب في 29 ديسمبر 2026. هذا اقتراح، وليس وصفًا لطريقة عمل النظام اليوم.</footer>
+</main>
+<script>
+const titles={en:"Changing a leave profile from any date: for confirmation",ar:"تغيير ملف الإجازات من أي تاريخ: للتأكيد"};
+function show(l){document.querySelectorAll("main").forEach(m=>m.hidden=m.lang!==l);document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.title=titles[l]}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{show(b.dataset.lang);const u=new URL(location);u.searchParams.set("lang",b.dataset.lang);history.replaceState(null,"",u)});
+if(new URLSearchParams(location.search).get("lang")==="ar")show("ar");
+</script>
+</body>
+</html>
